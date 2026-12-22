@@ -1,0 +1,314 @@
+import LessonTable from '../components/LessonTable';
+import BeginnerGuide from '../components/BeginnerGuide';
+import IntroDiagram from '../components/IntroDiagram';
+import IntroActivity from '../components/IntroActivity';
+import IntroIllustration from '../components/IntroIllustration';
+import IntroCoreConcepts from '../components/IntroCoreConcepts';
+
+# Introduction to Artificial Intelligence
+
+**Level:** Absolute beginner · **Estimated time:** 40–50 minutes, including the activity · **Prerequisites:** None
+
+<BeginnerGuide question="What is AI in simple words?" story="Imagine an app that recognizes a cat in a new photo, or a tool that explains a difficult paragraph in easier words. These tasks are challenging to describe as a short set of fixed instructions. Artificial intelligence includes techniques that help computers perform tasks involving perception, language, reasoning, or planning." steps={["A person has a problem","An AI system processes useful inputs","It produces a prediction, explanation, or plan","People evaluate whether it is helpful and correct"]} takeaway="AI is a broad field of methods for intelligent tasks. It is not the same as every computer program." />
+
+## What will you learn?
+
+By the end of this lesson, you should be able to explain:
+
+- What artificial intelligence means without memorizing a complicated definition.
+- How AI already appears in everyday products.
+- Why a normal computer rule is different from a model that learns from examples.
+- What **training** and **inference** mean in a simple image-recognition example.
+- What happens between an input and an AI prediction, and what a trained model contributes.
+- Why AI results need evaluation, privacy protection, and sometimes human review.
+
+## 1. First, see AI in everyday life
+
+You may have already used AI without noticing. These illustrated examples show where AI might help—and where ordinary programming is enough.
+
+<IntroIllustration kind="everyday-gallery" />
+
+**A photo-recognition app:** You give it an image. A trained model tries to recognize what is in the photo.
+
+**A writing assistant:** You ask it to explain a paragraph. A language model generates a new explanation.
+
+**A route-planning system:** It explores possible paths. Search and planning are long-standing AI topics, although an ordinary shortest-path implementation alone is not automatically a sophisticated AI product.
+
+**A daily alarm:** You set a time and it rings. This works with a simple rule. **No AI is necessary.**
+
+**Pause and think:** Which of these would you trust without checking its result? A fixed alarm time is straightforward; a generated medical explanation or a photo prediction can be mistaken.
+
+## 2. So, what exactly is artificial intelligence?
+
+**Artificial intelligence (AI)** is a field of computer science that studies how machines can perform tasks involving capabilities such as recognizing patterns, understanding language, reasoning, solving problems, and planning.
+
+You do **not** need to know how neural networks work to understand this definition. Remember two points:
+
+1. **AI describes a kind of problem and the methods used to solve it.**
+2. **Not all AI systems learn from examples.** Some use search, planning, or knowledge-based reasoning. Other systems use machine learning.
+
+An ordinary program can also be very useful or complicated without being considered AI. For example, calculating a bill, storing contacts, or checking a fixed time does not become AI just because a computer performs the task.
+
+<IntroIllustration kind="capabilities" />
+
+### A simple comparison
+
+<LessonTable headers={["","Your goal","A sensible starting approach","Why?",""]} rows={[["","Ring an alarm at 7 AM","Ordinary software rule","The instructions are known and fixed",""],["","Add two product prices","Ordinary arithmetic","There is a precise calculation",""],["","Recognize an unknown cat photo","Machine-learning image classifier","Visual patterns are difficult to express as simple rules",""],["","Generate a beginner-friendly explanation","Generative AI","The system creates new text from context",""],["","Solve a puzzle using stored knowledge and rules","Knowledge-based reasoning / search","The system reasons through possible choices",""]]} align={["left","left","left","left","left"]} />
+
+**Remember:** AI is not automatically the best solution. Sometimes a simpler, predictable program is better.
+
+### Does AI mean a computer thinks exactly like a human?
+
+No. AI can be very capable at particular tasks without having human experiences, reliable common sense in every situation, or human-like understanding. For example, an image classifier may recognize certain animals but cannot automatically drive a car or explain a history lesson.
+
+Many modern AI applications are **task-focused**. You may also hear the term *artificial general intelligence (AGI)*, a proposed category for broadly capable AI. You do not need to understand AGI to use or build ordinary AI applications.
+
+## 3. What happens when you use an AI feature?
+
+Picture a photo app identifying a cat. You choose a picture, the system processes it, and the app displays a predicted result. But the result is not guaranteed to be correct.
+
+<IntroCoreConcepts kind="flow" />
+
+The full product is a combination of **ordinary application code** (camera access, file handling, screens, permissions) and, for this example, a **trained AI model** that predicts a label.
+
+**One important difference:** A new photo is normally processed using an already trained model. Uploading it or correcting a label does **not** automatically retrain the model. Training requires a separate, deliberate learning process.
+
+**Remember the four-step pattern:** Input → model or reasoning process → result → check. Not every AI system works identically, but this is a useful mental model for everyday applications.
+
+## 4. How is ordinary programming different from machine learning?
+
+Consider an email application that wants to detect spam.
+
+### Option A — the developer writes a fixed rule
+
+A developer writes: "If the email contains the word *free*, mark it as spam."
+
+<IntroIllustration kind="email-cards" />
+
+<IntroDiagram variant="rules-versus-learning" />
+
+Here is the rule in Python:
+
+```python
+def classify_email(message: str) -> str:
+    if "free" in message.lower():
+        return "Spam"
+    return "Inbox"
+
+print(classify_email("Claim your free prize"))
+print(classify_email("Our meeting starts at 2 PM"))
+```
+
+**Expected output:**
+
+```text
+Spam
+Inbox
+```
+
+The computer follows our instruction exactly. It does **not** learn anything. This is normal programming.
+
+But the rule has a problem: "Your free library book is ready" might be a perfectly legitimate email. A spam message that never contains the word "free" might also escape detection.
+
+### Option B — learn from examples
+
+Instead of relying only on one hand-written rule, we could:
+
+1. Collect many permitted example emails.
+2. Label each example as **spam** or **not spam**.
+3. Train a classifier to learn patterns associated with those labels.
+4. Check how it performs on emails it has never seen before.
+
+A trained classifier might consider combinations of words or other appropriately selected signals. It can still make mistakes, so it must be tested carefully.
+
+<LessonTable headers={["","Fixed-rule software","Machine learning",""]} rows={[["","Developer defines the rule","Training procedure learns parameters",""],["","Predictable for a given input and rule","Predictions depend on learned patterns",""],["","Simple to reason about for small tasks","Useful when rules are difficult to specify",""],["","Does not improve just by receiving more examples","Can improve through new training and evaluation",""]]} align={["left","left","left","left"]} />
+
+**Important distinction:** This does not mean that all AI is machine learning. Knowledge-based reasoning and planning are also part of AI.
+
+## 5. What does it mean to train an AI model?
+
+Let's use an example everyone can picture: teaching a computer to recognize a cat.
+
+
+Imagine a collection of photographs. Some are labeled **Cat**, and others **Dog**. The computer receives the images and labels during training.
+
+<IntroIllustration kind="cat-dog-training" />
+
+The following diagram shows the same process as two distinct stages:
+
+<IntroDiagram variant="training-inference" />
+
+### Training — the learning stage
+
+- We give the learning algorithm example images and their correct labels.
+- A model adjusts numerical **parameters** so its predictions better match the training examples.
+- We evaluate the model on separate images to see whether it can handle unfamiliar examples.
+
+Think of training as **practice with feedback**. That is an analogy: real model training is mathematical optimization rather than human understanding.
+
+### Inference — the using stage
+
+After training, we show the model a **new photo**.
+
+- The app prepares the photo as input.
+- The trained model processes that input.
+- It produces a prediction such as "Cat".
+
+During ordinary inference, the model uses previously learned parameters rather than relearning everything for each photo.
+
+**In one sentence:** Training is when the model learns; inference is when we use what it learned.
+
+### New words explained
+
+<IntroIllustration kind="vocabulary" />
+
+<LessonTable headers={["","Word","Plain meaning",""]} rows={[["","**Dataset**","A collection of examples",""],["","**Label**","The known answer for a training example, when available",""],["","**Model**","A system that maps inputs to outputs using learned or defined behavior",""],["","**Parameter**","A numerical setting learned during training",""],["","**Training**","Adjusting a model based on examples or other feedback",""],["","**Inference**","Running a trained model on an input to obtain an output",""],["","**Prediction**","The model's result, which may be incorrect",""]]} align={["left","left","left","left"]} />
+
+You will study parameters and mathematical models more deeply later. For now, focus on the big picture.
+
+## 6. Follow a photo from your Android camera to a prediction
+
+Imagine you're developing a simple Android application that helps learners identify leaves.
+
+<IntroIllustration kind="camera-story" />
+
+**Step 1 — Capture:** The user allows the app to take or select a photo.
+
+**Step 2 — Prepare:** The app resizes or otherwise prepares the photo in the format expected by the model.
+
+**Step 3 — Predict:** A trained image model runs on the device or through an appropriately designed service.
+
+**Step 4 — Display:** The UI shows a *candidate* label such as "Possibly mango leaf" and allows the user to correct or reject it.
+
+What should happen if the image is blurred or the model is uncertain? The app should communicate that it **cannot identify the leaf reliably**, rather than invent certainty.
+
+AI is a supporting tool here. The developer still owns permission handling, privacy, error states, user experience, and quality evaluation.
+
+## 7. Interactive activity: does this task need AI?
+
+You now know that not every computerized task is AI. Try identifying which of these example tasks uses AI and which is ordinary software.
+
+<IntroActivity />
+
+If you made a mistake, review the explanation and try again. The goal is understanding, not getting every answer right on the first attempt.
+
+## 8. Can AI make mistakes?
+
+**Yes.** A photo model might label a dog as a cat. A writing assistant might confidently invent a fact. A model may perform poorly on data different from the examples used to develop it.
+
+<IntroIllustration kind="mistake" />
+
+Before using AI in a real application, ask:
+
+- **Accuracy:** Does it work on representative new examples?
+- **Privacy:** Are user images or other inputs handled appropriately?
+- **Fairness:** Does it work reliably across the people and situations it is meant to serve?
+- **Transparency:** Can users understand that results may be uncertain?
+- **Safety:** Is there a fallback or a human review when mistakes matter?
+
+A model's prediction should never replace authoritative security checks such as cryptographic authentication and access authorization.
+
+## 9. Common misconceptions about AI
+
+<IntroCoreConcepts kind="myths" />
+
+### AI, machine learning, deep learning and generative AI — a first look
+
+You do **not** have to memorize these names today. This first overview prepares you for the next lesson:
+
+- **AI** is the broad field: systems that use techniques such as learning, reasoning, search or planning.
+- **Machine learning (ML)** is one major part of AI: models learn patterns from examples or other feedback.
+- **Deep learning (DL)** is a type of ML using multilayer neural networks.
+- **Generative AI (GenAI)** describes systems that create content such as text or images. Many modern examples use deep learning.
+
+These terms overlap: **they are not four completely separate technologies**.
+
+### The difference between an AI model and an AI application
+
+A model is only one piece of a real application. The app also needs a user interface, input handling, access and privacy controls, and a plan for errors. Some AI applications use search or knowledge-based techniques instead of a trained model.
+
+## 10. Quick check — explain it in your own words
+
+Try saying the answers aloud before opening the solutions.
+
+**Question A:** A reminder app sends a notification every day at 7 PM. Does it need AI?
+
+<details>
+<summary>Show the explanation</summary>
+
+No. A scheduling rule is sufficient. AI is not necessary just because a task happens automatically.
+
+</details>
+
+**Question B:** What happens when a trained image classifier receives a photo it has never seen before?
+
+<details>
+<summary>Show the explanation</summary>
+
+The classifier performs **inference**: it uses learned parameters to produce a prediction for the new photo. It may be wrong, so we evaluate performance on representative unseen images.
+
+</details>
+
+**Question C:** If a user corrects a wrong prediction, has the model automatically learned from the correction?
+
+<details>
+<summary>Show the explanation</summary>
+
+Not necessarily. The application may collect feedback, but **training** only happens if a separate learning process actually updates the model.
+
+</details>
+
+**Question D:** Why is a hand-written keyword spam rule different from a trained spam classifier?
+
+<details>
+<summary>Show the explanation</summary>
+
+The keyword rule follows instructions written by a developer. A trained classifier uses parameters learned from labeled examples. Neither approach is automatically perfect.
+
+</details>
+
+## 11. Small practice project: design an AI feature
+
+You don't need to write code yet. Imagine an app that identifies common objects from a photo. Write down:
+
+1. **Input:** What information does the user provide?
+2. **Output:** What should the model return?
+3. **Training:** What examples would help the model learn?
+4. **Inference:** What happens when a new photo arrives?
+5. **Mistake handling:** What happens if the model cannot recognize the object?
+
+<details>
+<summary>See a suggested project answer</summary>
+
+- Input: A user-selected image.
+- Output: A list of possible object categories, with uncertainty communicated clearly.
+- Training: Permissioned, representative labeled photographs of the desired categories.
+- Inference: Prepare the new photo, run the trained classifier, and display a candidate result.
+- Mistake handling: Show "Unable to identify reliably" and allow the learner to try another image.
+
+</details>
+
+## Key takeaways — remember these five ideas
+
+<IntroIllustration kind="recap" />
+
+- **AI** is a broad field for solving tasks involving perception, language, reasoning or planning.
+- **Not every program is AI.** Fixed rules and arithmetic often need only ordinary software.
+- **Machine learning** is one way to build AI by learning patterns from examples or feedback.
+- **Training** updates a model; **inference** uses it on new inputs.
+- **AI can be wrong.** Always think about evaluation, privacy and failure handling.
+
+## Interview-ready question
+
+**Does artificial intelligence always need machine learning?**
+
+No. AI also includes approaches such as search, planning, and knowledge-based reasoning. Machine learning is a major branch of modern AI, not the whole field.
+
+## Where to go next
+
+Continue with **AI vs ML vs DL vs GenAI** to understand how the different approaches fit together. You do not need to memorize every term yet.
+
+### Further reading
+
+- [Google Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course)
+- [Google AI for Developers](https://ai.google.dev/)

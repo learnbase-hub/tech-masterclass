@@ -1,0 +1,94 @@
+import LessonTable from '../components/LessonTable';
+import BeginnerGuide from '../components/BeginnerGuide';
+import ConceptFlow from '../components/ConceptFlow';
+import VisualExplainer from '../components/VisualExplainer';
+
+# AI Reliability, Ethics and Responsible Use
+
+**Level:** Beginner · **Prerequisites:** AI Applications · **Estimated learning time:** 25–30 minutes
+
+
+<BeginnerGuide question="Why can confident AI answers be wrong?" story="Imagine someone confidently answering a question without checking the textbook. Their answer sounds convincing but may be incorrect. AI-generated text can do the same, and some models fail on unfamiliar inputs." steps={["Identify possible mistakes","Protect private data","Verify answers","Keep human oversight"]} takeaway="Plausible output is not proof of correctness." />
+
+## Learning objectives
+- Recognize hallucinations, bias, privacy issues and distribution shift.
+- Distinguish a model's score from a verified fact or authorized decision.
+- Design simple safeguards for AI-assisted workflows.
+- Describe appropriate human oversight and evaluation.
+
+## 1. Everyday analogy: a confident but mistaken answer
+
+Imagine a student who answers a question confidently but has not checked the textbook. Confidence in tone does not guarantee correctness.
+
+Generative AI can produce similar-looking errors, often called **hallucinations**. In classification, a high score can also be misleading if the model is poorly calibrated or the input differs from its training examples. These are related reliability problems, not identical mechanisms.
+
+## 2. Common risks
+
+<LessonTable headers={["","Risk","Meaning","Example",""]} rows={[["","Hallucination","Plausible but unsupported generated content","Inventing a library API",""],["","Bias","Systematic differences in quality or treatment","Poorer accuracy for an underrepresented group",""],["","Data leakage","Sensitive data exposure or invalid evaluation","Private logs copied into prompts",""],["","Distribution shift","New inputs differ from training data","A model fails on a new device type",""],["","Prompt injection","Untrusted text tries to override instructions","A webpage tells an AI assistant to reveal secrets",""],["","Overautomation","Software acts beyond warranted confidence","Automatically rejecting a user based only on a risk score",""]]} align={["left","left","left","left","left"]} />
+
+## 3. Practical example: AI-generated Android troubleshooting
+
+You ask an LLM: "Why does this Kotlin code crash?" It proposes that a nonexistent library method will fix the problem.
+
+A safer workflow is:
+
+<ConceptFlow title="Verify an AI-assisted fix" items={["Provide sanitized code", "Generate candidate explanation", "Check official APIs and tests", "Engineer approves the fix"]} />
+
+1. Remove tokens, personal data and proprietary details from the prompt.
+2. Treat generated suggestions as hypotheses, not verified API documentation.
+3. Verify method names and supported versions in official docs.
+4. Compile, run tests and review for regressions.
+5. Keep a human responsible for shipping the code.
+
+## 4. Model confidence is not the same as certainty
+
+Imagine a leaf classifier returns `Mango: 0.82`. The number may be a model score or estimated probability. Without evaluation and calibration, it does **not** establish that the leaf has an 82% objectively verified chance of being mango.
+
+Avoid displaying a fabricated certainty to users. Evaluate confidence calibration, out-of-distribution inputs and abstention behavior.
+
+## 5. Security boundary: AI cannot replace authentication
+
+For a mobile login flow, a model may help prioritize risk signals. It must not replace passkey cryptographic verification, revocation policy, or the server's authorization checks.
+
+<VisualExplainer kind="ai-selection" caption="Reliability requires comparing against a baseline, measuring errors and keeping independent security controls." />
+
+## 6. Build a safeguard checklist
+
+For an AI-generated tutorial explanation:
+
+- **Grounding:** Provide relevant course material and verify against it.
+- **Scope:** Restrict what an AI service is allowed to do.
+- **Privacy:** Minimize and protect input data.
+- **Feedback:** Allow learners to flag incorrect explanations.
+- **Evaluation:** Test factuality and learning outcomes, not only fluency.
+- **Fallback:** Show the original human-authored lesson when the AI answer is uncertain.
+
+## 7. Practice
+
+A fictional learning app generates answers about Android APIs, but sometimes invents method names. Recommend one protection at **input**, **output**, and **release** stages.
+
+<details>
+<summary>Reveal a worked answer</summary>
+
+- **Input:** Supply approved, current API documentation as context and remove secrets.
+- **Output:** Include source references and check suggested methods against the documented APIs.
+- **Release:** Run automated builds/tests and require an engineer's review.
+
+These mitigations reduce risk but do not guarantee correctness.
+
+</details>
+
+## Quick revision
+- Fluent output is not reliable evidence of truth.
+- Inspect quality across groups, devices and changing conditions.
+- Handle untrusted text and private data carefully.
+- Keep authorization deterministic and independently verified.
+- Human oversight matters when model mistakes carry real consequences.
+
+## Interview question
+
+**What does responsible AI mean in production?** Define acceptable behavior, evaluate failures and disparate impact, protect data, secure boundaries, provide transparency and retain appropriate human oversight.
+
+## Further reading
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
+- [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)

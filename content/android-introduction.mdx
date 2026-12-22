@@ -1,0 +1,664 @@
+import LessonTable from '../components/LessonTable';
+import {IllustratedExample, VisualComparison, ConceptDiagram, MemoryAid} from '../components/LearningVisuals';
+import IntroPractice from '../components/IntroPractice';
+
+# Introduction to Android
+
+**Fundamentals · 60–90 minutes · No prerequisites**
+
+Before learning how to develop Android applications, we need to understand what Android actually is, why it exists and how it works.
+
+Even if you have never written a single line of code, you should be able to understand this lesson.
+
+## Learning objectives
+
+By the end of this lesson, you should be able to explain Android's purpose, distinguish hardware from software, describe its Linux foundation, understand device differences and API compatibility, and identify the tools used to build Android applications. You do not need to memorize every internal component yet.
+
+## 1. What is Android?
+
+Imagine you purchase a brand-new smartphone. It has everything you would expect from a modern phone:
+
+<IllustratedExample src="/android-diagrams/phone-parts.webp" alt="Smartphone components: display, processor, battery, camera and memory" />
+
+- A powerful processor
+- A beautiful touchscreen
+- Memory and storage
+- Front and rear cameras
+- A fingerprint sensor
+- A battery
+
+<IllustratedExample src="/android-photos/smartphone.webp" alt="Realistic smartphone product photograph" />
+
+Now imagine that the phone has no operating system installed.
+
+Would you be able to make a call, take a photograph, watch a video or send a WhatsApp message?
+
+No. Having all these physical components alone is not enough. They need software that tells them what to do and coordinates how they work together.
+
+**This is where Android comes into the picture.**
+
+Android is an operating system and application platform that manages a device's hardware, provides essential system functionality and allows applications to run.
+
+<ConceptDiagram src="/android-diagrams/os.webp" alt="Applications use Android to access device hardware" />
+
+Android is not just the home screen you see when you unlock your phone. There is an entire system working behind that screen.
+
+## 2. Understanding Android using a hotel analogy
+
+Imagine you are staying in a large hotel.
+
+<IllustratedExample src="/android-photos/hotel-reception.webp" alt="Realistic hotel reception and guest services" />
+
+The hotel has hundreds of guests, rooms, restaurants, elevators, electricity, water and housekeeping services.
+
+Every guest has different requirements.
+
+One guest wants food. Another wants their room cleaned. Someone else wants to use the swimming pool.
+
+What would happen if every guest independently entered the kitchen, operated the elevators, controlled the electricity and accessed other guests' rooms?
+
+There would be confusion, conflicts and security problems.
+
+That is why the hotel needs management.
+
+The hotel management coordinates the facilities, handles requests and establishes rules that allow everyone to use the hotel safely.
+
+Android performs a similar coordinating role inside your smartphone.
+
+<LessonTable headers={["Hotel","Android smartphone"]} rows={[["Hotel building","Smartphone"],["Hotel guests","Applications"],["Hotel management","Operating system"],["Hotel facilities","Hardware resources"],["Hotel staff","System services"],["Room access rules","Permissions and security"],["Guest requests","API requests"]]} />
+
+For example, WhatsApp may need the microphone, YouTube may need the speaker, and Google Maps may need location information.
+
+Android provides controlled ways for these applications to access the resources they need.
+
+The hotel analogy is not an exact representation of Android's implementation, but it helps us understand its purpose.
+
+**Remember:** Applications provide features. The operating system provides the environment in which those features can work.
+
+## 2A. How Android evolved
+
+Imagine a phone manufacturer having to build an entire operating system from scratch for every new model. A shared platform reduces duplicated work and gives developers a common application environment.
+
+Android Inc. was founded in 2003 and acquired by Google in 2005. Android was publicly announced with the Open Handset Alliance in 2007.
+
+<LessonTable headers={["Milestone","Why it matters"]} rows={[["2008 — HTC Dream / T-Mobile G1","First commercial Android smartphone"],["2014 — Android 5.0","ART replaced Dalvik as the default runtime"],["2017 — Project Treble","Separated vendor implementation from the Android framework more clearly"],["2019 — Project Mainline","Allowed selected system components to be updated independently of full OS updates"]]} />
+
+These changes address real engineering problems: application performance, device-specific implementations and system updates. We will revisit them in later lessons.
+
+## 2B. Android beyond smartphones
+
+<ConceptDiagram src="/android-diagrams/android-devices.webp" alt="Examples of Android-based devices including phones, tablets, TVs, watches, automotive displays and scanners" caption="Illustrative device mockups; Android Auto projection and Android Automotive OS are distinct." />
+
+Think of Android as a platform that can be adapted to different products, rather than a single phone interface.
+
+<LessonTable headers={["Device","Typical interaction","Developer consideration"]} rows={[["Phone","Touch and voice","Camera, telephony and sensors vary"],["Tablet","Large touchscreen","Adaptive layouts"],["Android TV / Google TV","Remote control","Focus navigation rather than touch"],["Wear OS watch","Small screen and glanceable information","Battery and screen constraints"],["Android Automotive OS","Built-in vehicle display","Driving safety and automotive restrictions"],["Industrial handheld","Scanning and rugged controls","Specialized hardware APIs"]]} />
+
+Android Auto projects a phone-based experience onto a compatible vehicle display; Android Automotive OS runs on the vehicle's own computing system. Wear OS and other Android-based platforms have their own capabilities and development requirements.
+
+**Developer takeaway:** Never assume every Android device has a camera, touchscreen, fingerprint sensor or Google Play services.
+
+## 3. What is an operating system?
+
+An operating system, commonly called an **OS**, is system software that manages computing resources and provides an environment for running applications.
+
+Android is one example of an operating system. It is not the only one.
+
+<VisualComparison items={[{"src":"/android-diagrams/android.webp","alt":"Android device illustration","title":"Android","description":"Smartphones, tablets, TVs and other devices."},{"src":"/android-diagrams/ios.webp","alt":"iOS device illustration","title":"iOS","description":"Apple iPhones."},{"src":"/android-diagrams/windows.webp","alt":"Windows device illustration","title":"Windows","description":"Personal computers and laptops."},{"src":"/android-diagrams/macos.webp","alt":"macOS device illustration","title":"macOS","description":"Apple Mac computers."},{"src":"/android-diagrams/linux-desktop.webp","alt":"Linux-based distributions device illustration","title":"Linux-based distributions","description":"Computers, servers and embedded systems."}]} />
+
+Although these operating systems have different interfaces and features, they share many fundamental responsibilities.
+
+### What does an operating system actually do?
+
+Imagine you are travelling on a bus. You are listening to music, downloading a document and chatting with your friend.
+
+All three activities are happening on the same phone.
+
+<IllustratedExample src="/android-photos/using-apps.webp" alt="Person using smartphone applications" />
+
+<ConceptDiagram src="/android-diagrams/multitasking.webp" alt="Android coordinates shared resources for music, messaging, browser and maps apps" />
+
+Have you ever wondered how your phone manages all these activities?
+
+Why doesn't your music automatically stop when you receive a message? How do multiple applications share the same processor and memory?
+
+The operating system coordinates these resources.
+
+### 3.1 Processor management
+
+The CPU (Central Processing Unit) is the hardware responsible for executing instructions.
+
+Think of the CPU as a chef working in a restaurant.
+
+<IllustratedExample src="/android-photos/restaurant.webp" alt="Realistic restaurant environment illustrating shared work" />
+
+<IllustratedExample src="/android-diagrams/chef.webp" alt="Chef preparing rice and vegetables for several orders" />
+
+The chef receives multiple orders. Instead of ignoring all other orders until one meal is completely finished, the chef can switch between tasks.
+
+For example, while rice is cooking, the chef can prepare vegetables.
+
+Similarly, the operating system schedules execution time for different threads. Modern processors also have multiple cores, allowing multiple threads to execute at the same time.
+
+A thread is a sequence of execution within a running program. We will study threads in detail later.
+
+This coordination is one reason your phone can perform multiple activities concurrently.
+
+### 3.2 Memory management
+
+Imagine you are studying at a desk.
+
+<VisualComparison items={[{"src":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Desk%20with%20textbooks.jpg?width=800","alt":"Desk with textbooks","title":"Working desk — RAM","description":"Holds the materials you are currently using.","fallback":"/android-diagrams/desk.svg","credit":"Dquai · CC BY-SA 4.0","source":"https://commons.wikimedia.org/wiki/File:Desk_with_textbooks.jpg"},{"src":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Filing%20Cabinets.jpg?width=800","alt":"Office filing cabinets","title":"Filing cabinet — Storage","description":"Keeps materials for future use.","fallback":"/android-diagrams/cabinet.svg","credit":"MarkBuckawicki · CC0","source":"https://commons.wikimedia.org/wiki/File:Filing_Cabinets.jpg"}]} />
+
+You take the books you need from a cupboard and place them on your desk. When you finish, you can return them to the cupboard.
+
+RAM (Random Access Memory) is similar to your working desk. It holds data and instructions that programs currently need.
+
+Storage is similar to the cupboard. It retains applications, photographs, videos and other files even when the phone is powered off.
+
+<LessonTable headers={["RAM","Storage"]} rows={[["Temporary working memory","Persistent data storage"],["Used by running programs","Used to retain files and apps"],["Contents normally lost when power is removed","Contents retained without power"],["Currently displayed image data","Saved photograph"]]} />
+
+Android and the Linux kernel manage memory usage. Android may terminate less important application processes when the system needs to reclaim memory.
+
+This is why an application may reload when you return to it after opening several other applications.
+
+### 3.3 Hardware management
+
+Suppose you open Instagram and want to take a photograph.
+
+Instagram does not need to know how every camera sensor from every smartphone manufacturer works internally.
+
+Instead, Android provides standard camera interfaces that applications can use.
+
+<ConceptDiagram src="/android-diagrams/camera-api.webp" alt="Camera app requests access through Android camera APIs and receives captured images" />
+
+This makes it possible for developers to build applications that work across many different devices without implementing device-specific camera drivers themselves.
+
+### 3.4 Security management
+
+Imagine installing a calculator application.
+
+Should that calculator be allowed to read your private messages, access your microphone or copy another application's private files?
+
+Certainly not.
+
+Android provides security mechanisms that restrict what applications can access.
+
+<ConceptDiagram src="/android-diagrams/sandbox.webp" alt="Photos and messaging apps have isolated private data and controlled access to system services" />
+
+Each application normally operates within its own security boundary. This is known as the **Application Sandbox**.
+
+Applications can share information through approved mechanisms, but they cannot freely access each other's private data.
+
+We will explore sandboxing, permissions and Android security in dedicated lessons.
+
+### Summary of operating system responsibilities
+
+<LessonTable headers={["Responsibility","Familiar example"]} rows={[["Processor management","Listening to music while browsing"],["Memory management","Switching between applications"],["Storage management","Saving a photograph"],["Hardware management","Recording a video"],["Security management","Restricting unauthorized data access"],["Network management","Connecting to Wi-Fi"],["Power management","Reducing background battery consumption"],["User interaction","Responding to touchscreen input"]]} />
+
+## 4. Hardware versus software
+
+Before exploring Android architecture, we need to clearly understand the difference between hardware and software.
+
+### Imagine a washing machine
+
+<IllustratedExample src="/android-diagrams/washing.webp" alt="Washing machine with drum, motor and control panel" />
+
+A washing machine contains a motor, drum, water inlet, sensors and control panel.
+
+These are physical components.
+
+But how does the washing machine know when to fill water, rotate the drum, rinse the clothes and stop washing?
+
+A program controls these operations.
+
+The physical components are called **hardware**, and the programs and instructions are called **software**.
+
+<VisualComparison items={[{"src":"/android-diagrams/phone-parts.webp","alt":"Physical smartphone components","title":"Hardware","description":"Physical components that you can touch."},{"src":"/android-diagrams/android.webp","alt":"Android home screen illustration","title":"Software","description":"Programs and instructions that perform operations."}]} />
+
+<LessonTable headers={["Hardware","Software"]} rows={[["Processor","Android OS"],["Camera sensor","Camera application"],["Fingerprint sensor","Biometric authentication software"],["Speaker","Music player"],["Touchscreen","User interface software"],["Storage chip","File management software"]]} />
+
+### Real-world example: unlocking a banking application
+
+Suppose you open your banking application and authenticate using your fingerprint.
+
+You place your finger on the fingerprint sensor. Within a moment, the application unlocks.
+
+But what actually happens behind the scenes?
+
+<ConceptDiagram src="/android-diagrams/biometric.webp" alt="Simplified biometric authentication flow from app to protected hardware and back" caption="Simplified biometric authentication flow. A cryptographic key operation is optional, not required for every authentication. Hardware protection depends on biometric strength and device implementation; apps do not receive raw biometric data." />
+
+The application requests biometric authentication using an Android interface. Android coordinates the request with the relevant system and vendor components. The biometric input is verified through the device's protected biometric implementation, and the application receives a result.
+
+The application does not receive your raw fingerprint template.
+
+This is a good example of hardware and software working together while maintaining security boundaries.
+
+For developers, it also demonstrates why Android APIs are so important.
+
+## 5. Is Android the same as Linux?
+
+You may have heard someone say:
+
+*"Android is based on Linux."*
+
+But what does that actually mean?
+
+### Imagine constructing two buildings
+
+<IllustratedExample src="/android-diagrams/foundation.webp" alt="Building cutaway showing the structural foundation" />
+
+Suppose two buildings use a similar type of foundation.
+
+One building is a hospital. The other is a shopping mall.
+
+Although they have similar foundations, their rooms, facilities, equipment and purposes are completely different.
+
+Linux provides the kernel foundation on which Android is built.
+
+Android adds its own runtime, application framework, system services, security policies and application environment.
+
+### What is a kernel?
+
+The kernel is the privileged core of an operating system.
+
+It manages fundamental resources such as processor time, memory and hardware access, and enforces low-level protection.
+
+<ConceptDiagram src="/android-diagrams/linux-compare.webp" alt="Android and desktop Linux have different application environments above Linux kernels" caption="Conceptual comparison: ART and native libraries coexist rather than forming mandatory sequential execution stages. Kernel versions and configurations can differ." />
+
+Both Android and conventional desktop Linux distributions use the Linux kernel family, but their software environments differ significantly.
+
+<LessonTable headers={["Feature","Android","Typical desktop Linux"]} rows={[["Kernel","Linux","Linux"],["Primary application environment","Android framework","Desktop and system libraries"],["Managed runtime","ART","Application dependent"],["C standard library","Bionic","Commonly glibc"],["Application packaging","APK","DEB, RPM and others"],["Typical devices","Phones and embedded devices","Computers and servers"]]} />
+
+**Remember:** Linux is the kernel foundation. Android is a complete operating system and application platform built on top of it.
+
+We will explore the Linux kernel in detail in Lesson 1.3.
+
+## 6. What are AOSP and Google Mobile Services?
+
+Imagine you have two Android smartphones.
+
+The first phone has Google Play Store, Gmail, Google Maps and Google Play services.
+
+The second phone does not include those Google applications and services.
+
+Can both phones still run Android?
+
+Yes.
+
+To understand why, we need to learn two important terms.
+
+### AOSP — Android Open Source Project
+
+AOSP is the open-source Android platform.
+
+It provides the foundational Android source code, including platform components, runtime, framework and system functionality.
+
+Device manufacturers can use and customize this platform for their products.
+
+### GMS — Google Mobile Services
+
+GMS is a separate collection of proprietary Google applications and services that can be licensed for compatible devices.
+
+<ConceptDiagram src="/android-diagrams/gms.webp" alt="Google Mobile Services alongside the underlying AOSP platform, with Firebase shown separately" caption="Firebase is a separate developer platform; some features require Google Play services." />
+
+<LessonTable headers={["AOSP","GMS"]} rows={[["Open-source Android platform","Proprietary Google services"],["Provides foundational Android functionality","Adds Google-specific functionality"],["Can be used without GMS","Requires appropriate licensing and compatibility"],["Android framework and ART","Google Play services and Play Store"]]} />
+
+### Why is this important for Android developers?
+
+Suppose you develop an application that depends on Google Play services.
+
+You test it on your phone, and everything works perfectly.
+
+However, a customer installs it on an Android device without Google Play services. Your Google-specific functionality may not work.
+
+This does not necessarily mean that the customer's device is running an unsupported Android version.
+
+It means that a required service is unavailable.
+
+This distinction is particularly important when developing reusable SDKs for authentication, passkeys and digital identity verification. Developers must consider platform versions, installed providers and service availability separately.
+
+## 6A. Who builds an Android device?
+
+<ConceptDiagram src="/android-diagrams/android-ecosystem.webp" alt="Participants in the Android ecosystem from platform contributors to users" caption="The arrows illustrate participants, not a mandatory development sequence. GMS is proprietary Google software, separate from AOSP." />
+
+Think of a car: the engine supplier, vehicle manufacturer and navigation software developer contribute different parts. Android devices similarly involve multiple participants.
+
+<LessonTable headers={["Participant","Contribution"]} rows={[["Google and AOSP contributors","Core platform source and APIs"],["Chipset suppliers","Processors and hardware support"],["Device manufacturers (OEMs)","Hardware integration, customization and updates"],["App and SDK developers","User-facing features and reusable libraries"],["App stores","Distribution and updates"],["Users","Choose and use devices and applications"]]} />
+
+An OEM is an original equipment manufacturer. Samsung and Xiaomi are examples of device manufacturers. A chipset supplier may provide device-specific drivers and other software needed to support its hardware.
+
+## 6B. Why Android phones differ
+
+Two phones may run the same Android version but look different, because manufacturers can customize launchers, settings, system apps and other behavior. Samsung One UI and Xiaomi HyperOS are examples of customized Android-based experiences.
+
+**Fragmentation** describes differences across devices, OS versions, hardware, vendor software and available services.
+
+For example, a passkey feature may work on one phone but not another because the required credential provider is unavailable. An SDK should check actual capabilities rather than assume that a matching Android version guarantees identical behavior.
+
+## 6C. Android versions and API levels
+
+<ConceptDiagram src="/android-diagrams/android-api-compatibility.webp" alt="Selected Android API levels and example SDK configuration" caption="Illustrative API-level example only. A supported API level does not guarantee feature success. targetSdk selects compatibility behavior; runtime checks must guard newer API calls." />
+
+Imagine a new edition of a textbook adding a chapter that older editions do not contain. Android releases similarly introduce new platform capabilities.
+
+An API (Application Programming Interface) is a defined way for software to request functionality. For example, an app uses camera APIs instead of directly controlling a camera sensor.
+
+An API level is an integer identifying a revision of the Android platform API. It helps developers determine which platform interfaces are available.
+
+<LessonTable headers={["Android release","API level"]} rows={[["Android 5.0","21"],["Android 6.0","23"],["Android 8.0","26"],["Android 9","28"],["Android 10","29"],["Android 11","30"],["Android 12 / 12L","31 / 32"],["Android 13","33"],["Android 14","34"],["Android 15","35"],["Android 16","36"]]} />
+
+Selected releases only; this is not a complete or latest-version catalog.
+
+Three important build settings:
+
+<LessonTable headers={["Setting","Meaning"]} rows={[["minSdk","Lowest platform API level supported by the app"],["targetSdk","Platform API level the app targets for compatibility behavior"],["compileSdk","Platform API level used when compiling against Android APIs"]]} />
+
+For example, an app with minSdk 28 can meet the API-level installation requirement on Android 9. If it uses a platform API introduced at level 33, it must guard that call on older devices or provide a suitable fallback. Compiling with a newer SDK does not automatically make newer platform APIs available on older phones.
+
+```kotlin
+if (android.os.Build.VERSION.SDK_INT >= 33) {
+    // Use a platform API introduced in API 33.
+} else {
+    // Provide a compatible alternative.
+}
+```
+
+Backward compatibility means supporting older environments where practical. AndroidX libraries can provide compatibility implementations for some features, but not every newer platform capability can be backported.
+
+<IntroPractice mode="compatibility" />
+
+API level alone does not guarantee hardware, permissions, provider availability or installation eligibility. SDK extensions can also deliver selected APIs outside the usual major release cycle.
+
+## 6D. System apps and user-installed apps
+
+<ConceptDiagram src="/android-diagrams/android-system-apps.webp" alt="Comparison of preinstalled and user-installed applications" caption="Examples only. Preinstallation does not automatically confer privileges, and removal or updates may be restricted by device policy." />
+
+Settings and other preinstalled applications may be included in the device's system image. A downloaded banking app is ordinarily installed as a third-party application.
+
+Some system apps have privileges unavailable to ordinary apps, depending on their signatures, installation location, permission allowlists and platform rules. Being preinstalled does not automatically grant every privileged permission.
+
+For example, a normal app cannot silently change protected system settings simply because the built-in Settings app can.
+
+## 7. How does Android understand Kotlin and Java?
+
+Imagine you write a simple Kotlin program:
+
+```kotlin
+fun add(a: Int, b: Int): Int {
+    return a + b
+}
+```
+
+The same program in Java looks like this:
+
+```java
+public int add(int a, int b) {
+    return a + b;
+}
+```
+
+As developers, we can easily understand these instructions.
+
+But can a processor directly understand the words fun, public or return?
+
+No.
+
+Processors execute machine instructions. Our human-readable programming languages need to be translated into a form that the device can execute.
+
+### Real-world analogy: communicating in different languages
+
+<IllustratedExample src="/android-diagrams/translator.webp" alt="Two people communicating through a translator" />
+
+Imagine you are speaking Malayalam to someone who understands only Japanese.
+
+You need a translator to communicate your instructions.
+
+Similarly, Android development tools and the Android Runtime help translate and execute instructions written in Kotlin or Java.
+
+### The Android application execution journey
+
+<ConceptDiagram src="/android-diagrams/build.webp" alt="Kotlin and Java source, JVM bytecode, DEX, APK, ART and CPU" caption="Simplified build and execution pipeline for Kotlin and Java Android applications." />
+
+Let us understand each stage.
+
+**Step 1 — Source code**
+
+You write instructions using Kotlin or Java.
+
+**Step 2 — JVM bytecode**
+
+The language compiler converts your source code into intermediate instructions, typically stored in class files.
+
+**Step 3 — DEX**
+
+Android build tools convert those instructions into DEX (Dalvik Executable) bytecode, a format used by Android.
+
+**Step 4 — APK**
+
+The build system packages the DEX files, resources, manifest and other application files into an Android application package.
+
+**Step 5 — ART**
+
+ART stands for Android Runtime. It provides the environment for executing managed Android application code using interpretation and compilation.
+
+**Step 6 — CPU execution**
+
+Ultimately, the processor executes machine instructions to perform the requested operation.
+
+<IntroPractice mode="addition" />
+
+Although the operation looks simple, several development tools and platform components work together to make it executable on Android.
+
+We will study compilation, ART, DEX, JIT and AOT in upcoming lessons.
+
+## 8. Introduction to Android architecture
+
+By now, we understand that Android manages hardware, provides services, runs applications and enforces security.
+
+But how is Android organized internally to perform all these responsibilities?
+
+Android is organized into multiple layers, each with its own responsibilities.
+
+### Imagine a multi-storey building
+
+Each floor has a different purpose. The building works as a whole because the different facilities cooperate.
+
+Android architecture follows a similar idea of separating responsibilities.
+
+<ConceptDiagram src="/android-diagrams/architecture.webp" alt="Conceptual Android architecture layers" caption="Conceptual Android architecture. Not every request passes through every layer." />
+
+Don't worry if some of these terms are unfamiliar. We will explore each layer separately.
+
+For now, understand that every layer has a specific purpose.
+
+### Real-world example: taking a photograph
+
+Imagine you open the camera application and press the capture button.
+
+<IllustratedExample src="/android-diagrams/photo.webp" alt="Phone taking a landscape photograph" />
+
+From your perspective, taking a photograph is a simple action.
+
+But internally, several components cooperate.
+
+<ConceptDiagram src="/android-diagrams/camera-flow.webp" alt="Capture request through Android camera services and hardware, with image data returned to the app for optional saving" caption="Simplified in-memory capture example; CameraX also supports direct file output." />
+
+The camera application does not need to implement every low-level hardware operation.
+
+Android separates those responsibilities across different components.
+
+This separation makes the platform easier to develop for, maintain and extend.
+
+## 8A. Tools for Android development
+
+Imagine building a house: you need a workspace, materials, tools, a construction process and inspections. Android development similarly uses several cooperating tools.
+
+<LessonTable headers={["Tool","Purpose","Example"]} rows={[["Android Studio","Development environment","Edit and debug an app"],["Kotlin / Java","Programming languages","Write application logic"],["Android SDK","Platform APIs and development tools","Use camera APIs or ADB"],["Gradle and Android Gradle Plugin","Build automation and Android packaging","Compile and package an app"],["Android Emulator","Virtual Android device","Test different API levels"],["Physical test device","Real hardware testing","Test fingerprint or camera behavior"],["Google Play and other channels","App distribution","Deliver releases to users"]]} />
+
+An SDK (Software Development Kit) is a collection of tools, APIs and related resources used to develop software. A reusable authentication SDK is also called an SDK, but it serves a narrower purpose than the Android platform SDK.
+
+The typical development journey is: write code, build the application, install it on a test device, test and debug it, then prepare a release. We will study these steps in later modules.
+
+## 9. Why should Android developers understand these fundamentals?
+
+Suppose you are developing an Android application and encounter the following issues.
+
+<IllustratedExample src="/android-photos/android-developer.webp" alt="Android developer working on a mobile application" />
+
+<LessonTable headers={["Problem","Knowledge that helps investigate it"]} rows={[["Application freezes","Threads, CPU scheduling and main thread"],["Application consumes too much memory","Memory management and garbage collection"],["Application restarts unexpectedly","Process lifecycle and memory pressure"],["Fingerprint authentication fails","Biometric services and device capabilities"],["Camera behaves differently across devices","Framework, HAL and vendor implementation"],["Google-specific functionality is unavailable","AOSP and GMS"],["Application takes too long to launch","Zygote, ART and application initialization"],["Unauthorized access to application data","Sandbox, permissions and security"]]} />
+
+Understanding Android internally helps you move beyond simply using APIs.
+
+It helps you understand why those APIs behave the way they do, identify the actual cause of problems and make better engineering decisions.
+
+This is particularly valuable when developing Android SDKs that must operate reliably across many applications, Android versions and device manufacturers.
+
+## 9A. Common misconceptions
+
+<LessonTable headers={["Misconception","Reality"]} rows={[["Android is identical to desktop Linux","They share the Linux kernel family but differ in user-space software"],["Android requires Google Play services","AOSP can operate without GMS"],["Android is entirely written in Java","The platform uses multiple languages including Java, Kotlin, C, C++ and Rust"],["More RAM always means faster performance","Performance depends on workload, processor, storage and software too"],["Closing every app always improves performance","Repeated process restarts can add overhead"],["All Android phones support identical features","Hardware, providers and software differ"],["Android apps run directly on a desktop JVM","Managed Android code executes through ART"],["APK is the only packaging format","AAB is a publishing format used to generate installable APKs"],["Every component on an Android phone is open source","Commercial devices can include proprietary components"]]} />
+
+## 10. Practical exercise — Explore your Android device
+
+Let's observe some of the concepts we have learned using an actual Android device or emulator.
+
+ADB stands for **Android Debug Bridge**. It is a development tool that allows your computer to communicate with an Android device.
+
+For these exercises, you need Android SDK Platform Tools and a connected emulator or test device with debugging enabled.
+
+### Exercise 1 — Check the Android API level
+
+```bash
+adb shell getprop ro.build.version.sdk
+```
+
+Example output:
+
+```text
+35
+```
+
+This means the device reports API level 35, corresponding to Android 15.
+
+Your device may report a different value.
+
+### Exercise 2 — Identify the Linux kernel
+
+```bash
+adb shell uname -a
+```
+
+Illustrative output:
+
+```text
+Linux localhost 6.1.0-android14 ...
+```
+
+This confirms that Android uses a Linux kernel.
+
+### Exercise 3 — View running processes
+
+```bash
+adb shell ps -A
+```
+
+You may find processes such as:
+
+```text
+system_server
+zygote64
+surfaceflinger
+com.android.systemui
+```
+
+Each of these processes has different responsibilities.
+
+We will learn what they do in later lessons.
+
+### Exercise 4 — Explore Android system services
+
+```bash
+adb shell service list
+```
+
+You may see services related to activity management, package management, power management, location and other platform capabilities.
+
+The exact output depends on your device, Android version and shell permissions.
+
+These exercises help us understand that Android is much more than the applications visible on the home screen.
+
+### Exercise 5 — Compare device capabilities
+
+```bash
+adb shell pm list features
+adb shell getprop ro.product.manufacturer
+adb shell getprop ro.build.version.release
+```
+
+Compare the reported features and versions of two test devices or emulators if available. Look for differences in camera, telephony or touchscreen capabilities. Feature declarations are useful indicators, not proof that a particular operation will succeed.
+
+## 11. Quick knowledge assessment
+
+Try answering these questions before revealing the answers.
+
+<IntroPractice mode="quiz" />
+
+## 12. Interview questions
+
+**1. What is Android?**
+
+Android is an operating system and application platform built on the Linux kernel. It provides an application framework, runtime, system services and security mechanisms.
+
+**2. Why does Android use the Linux kernel?**
+
+Linux provides mature mechanisms for scheduling, memory management, networking, hardware drivers and low-level security. Android builds its application platform on this foundation.
+
+**3. What is the difference between Android and AOSP?**
+
+AOSP is the open-source Android platform project. Android devices can include additional proprietary services, manufacturer customizations and applications beyond AOSP.
+
+**4. How does Kotlin code execute on Android?**
+
+Kotlin/JVM source is typically compiled into class files, converted into DEX by Android build tools, packaged for installation and executed through ART.
+
+**5. How does Android support different hardware manufacturers?**
+
+Android provides standardized APIs and hardware interfaces. Vendor-specific implementations and drivers connect these platform capabilities to physical hardware.
+
+**6. Why can't one Android application freely access another application's private files?**
+
+Android normally assigns applications separate Linux user identities and enforces isolation through filesystem permissions, SELinux and other platform security mechanisms.
+
+**7. What is the difference between minSdk and targetSdk?**
+
+minSdk specifies the minimum supported platform API level. targetSdk identifies the platform behavior level the application targets.
+
+**8. Why can an app behave differently on devices with the same API level?**
+
+Hardware, OEM modifications, permissions, installed providers and services may differ.
+
+**9. Is Firebase part of GMS?**
+
+No. Firebase is a separate developer platform, although some Firebase features depend on Google Play services.
+
+## 13. Lesson summary — Remember through analogies
+
+<MemoryAid items={[{"src":"/android-photos/hotel-reception.webp","alt":"Hotel reception","title":"Operating system — Hotel management","description":"Coordinates applications and shared resources."},{"src":"/android-diagrams/traffic.svg","alt":"Traffic controller","title":"Kernel — Traffic controller","description":"Manages fundamental resources and enforces low-level protection."},{"src":"/android-diagrams/chef.webp","alt":"Chef","title":"CPU — Chef","description":"Performs the actual work by executing instructions."},{"src":"/android-diagrams/desk.svg","alt":"Working desk","title":"RAM — Working desk","description":"Holds temporary data required for current activities."},{"src":"/android-diagrams/cabinet.svg","alt":"Filing cabinet","title":"Storage — Filing cabinet","description":"Retains information for future use."},{"src":"/android-diagrams/foundation.webp","alt":"Building foundation","title":"Linux kernel — Building foundation","description":"Provides the underlying foundation of the Android platform."},{"src":"/android-diagrams/translator.webp","alt":"Translator","title":"Compiler and runtime — Translator","description":"Help convert and execute developer-written instructions."}]} />
+
+These analogies are memory aids rather than exact descriptions of technical implementations.
+
+## 13A. Quick revision glossary
+
+<LessonTable headers={["Term","Simple meaning"]} rows={[["OS","Software that manages resources and supports applications"],["Kernel","Privileged core of an operating system"],["API","Defined interface for requesting software functionality"],["API level","Integer identifying a platform API revision"],["SDK","Tools and APIs for developing software"],["AOSP","Open-source Android platform project"],["GMS","Licensed proprietary Google apps and services"],["OEM","Original equipment manufacturer"],["ART","Runtime for managed Android code"],["DEX","Android bytecode format"],["APK","Installable Android application package"],["AAB","Android application publishing bundle"],["HAL","Standardized interface to vendor hardware implementations"],["Fragmentation","Differences across devices and software environments"]]} />
+
+## 14. Official learning resources
+
+- [Android Platform Architecture](https://developer.android.com/guide/platform)
+- [Android Open Source Project](https://source.android.com/)
+- [Android Architecture Overview](https://source.android.com/docs/core/architecture)
+- [Android Runtime](https://source.android.com/docs/core/runtime)
+- [Android Debug Bridge](https://developer.android.com/tools/adb)
+- [Android Application Sandbox](https://source.android.com/docs/security/app-sandbox)
+
+## Up next — Lesson 1.2: Android Architecture Layers
+
+In the next lesson, we will understand why Android uses a layered architecture, what each layer does, how the layers communicate and how a real application request travels through the system.

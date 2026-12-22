@@ -1,0 +1,142 @@
+import LessonTable from '../components/LessonTable';
+import BeginnerGuide from '../components/BeginnerGuide';
+import VisualExplainer from '../components/VisualExplainer';
+
+# Real-World Applications of AI
+
+**Estimated learning time:** 20–25 minutes, including practice
+
+
+<BeginnerGuide question="When does a feature actually need AI?" story="A seven-day reminder needs ordinary scheduling rules. Recognizing leaves from pictures may benefit from a learned model. Explaining a lesson may benefit from generative AI. Start with the user's problem, not a model name." steps={["Identify the problem","Try a simple baseline","Test an AI alternative","Measure its value"]} takeaway="Use AI when it improves an outcome more than simpler software." />
+
+## Learning objectives
+- Identify suitable AI applications across domains.
+- Translate a product problem into measurable AI requirements.
+- Recognize when simpler deterministic software is preferable.
+
+## 1. Start with the user problem
+
+Do not begin with “We need an LLM.” Begin with a specific need:
+
+- What decision or task is difficult today?
+- What inputs are legally and practically available?
+- What outcome would count as success?
+- What is the cost of a wrong answer?
+- Can a simpler algorithm or rule solve the problem?
+
+AI is useful when learned patterns or generated outputs provide value beyond straightforward software logic.
+
+<VisualExplainer kind="ai-selection" />
+
+## 2. Application patterns
+
+<LessonTable headers={["","Domain","Problem","Typical approach",""]} rows={[["","Accessibility","Transcribe speech","Speech recognition",""],["","Retail","Forecast product demand","Time-series modeling",""],["","Education","Generate practice explanations","LLM with verification",""],["","Healthcare","Assist image review","Computer vision with expert oversight",""],["","Cybersecurity","Prioritize unusual activity","Anomaly detection",""],["","Developer tools","Summarize crash reports","LLM plus structured log processing",""]]} align={["left","left","left","left","left"]} />
+
+These examples describe capabilities rather than guarantees of suitability. In high-stakes settings, validation, human oversight and privacy safeguards are essential.
+
+## Worked example: choosing AI for a learner's reading assistant
+
+A student highlights a difficult paragraph in a technical tutorial and asks for a simpler explanation.
+
+1. **Goal:** Help the student understand the paragraph, not merely shorten it.
+2. **Baseline:** Display a human-written summary and glossary.
+3. **AI enhancement:** Provide the paragraph and relevant course context to an LLM, requesting a beginner-friendly explanation and one analogy.
+4. **Verification:** Compare the explanation against the original text and avoid presenting invented technical facts.
+5. **Measurement:** Ask whether students can answer a follow-up comprehension question more accurately.
+
+**Illustrative request:** "Explain how inference differs from training using a food-recipe analogy, in four sentences."
+
+**Possible explanation:** Training is like trying recipes and adjusting ingredients after tasting the results. The final recipe represents the learned model. Inference is following that recipe to prepare a new dish. The analogy is imperfect because model parameters are numerical, but it can help a beginner form an initial mental model.
+
+**Product decision:** If curated explanations cover the content well, an LLM might be an optional enhancement rather than a requirement.
+
+## 3. Mobile AI example: crash triage
+
+Consider a development team receiving crash reports from an Android app.
+
+A possible workflow:
+
+1. Remove personal and secret information from crash reports.
+2. Group similar failures using deterministic stack-trace signatures.
+3. Retrieve relevant release notes and previously resolved issues.
+4. Ask an LLM to draft a summary grounded in those sources.
+5. Present references so an engineer can verify the summary.
+6. Measure whether the workflow reduces triage time without hiding critical details.
+
+This combines ordinary software, retrieval and generative AI. It does not require a model to make production decisions autonomously.
+
+<VisualExplainer kind="mobile-ai" />
+
+## 4. Cloud AI versus on-device AI
+
+<LessonTable headers={["","Consideration","Cloud inference","On-device inference",""]} rows={[["","Connectivity","Usually requires network","Can support offline operation",""],["","Model size","Can host larger models","Constrained by device resources",""],["","Latency","Includes network overhead","Depends on device capability",""],["","Privacy","Data handling depends on service and architecture","Data can remain on device if designed correctly",""],["","Operating cost","Often usage-based","Device compute and distribution costs",""]]} align={["left","left","left","left","left"]} />
+
+The best choice depends on privacy requirements, cost, performance and user experience. Hybrid systems are common. In either approach, measure accuracy and latency on representative devices and inputs.
+
+## Worked example: Android crash classification
+
+Suppose your sample Android app generates these **synthetic** error messages:
+
+<LessonTable headers={["","Error","Simple baseline category",""]} rows={[["","`SocketTimeoutException`","Network",""],["","`NullPointerException`","Application code",""],["","`SecurityException`","Permissions / security",""]]} align={["left","left","left","left"]} />
+
+A baseline can group known exception types without any AI model. You can then test whether a classifier performs better on ambiguous or previously unseen crashes.
+
+```python
+def categorize(message: str) -> str:
+    if "SocketTimeoutException" in message:
+        return "Network"
+    if "NullPointerException" in message:
+        return "Application code"
+    if "SecurityException" in message:
+        return "Permissions / security"
+    return "Unclassified"
+
+print(categorize("SocketTimeoutException"))  # Network
+```
+
+**Next step:** Construct 30 additional fictional examples with known categories, measure baseline accuracy, then decide whether an ML model is justified. Avoid uploading real crash logs without appropriate redaction and permission.
+
+## 5. Choosing a first project
+
+A useful beginner project should have:
+
+- A narrow, measurable goal.
+- Public or synthetic data.
+- A non-sensitive evaluation process.
+- A baseline without AI for comparison.
+- A clear way to inspect failures.
+
+**Suggested project:** Build a synthetic Android crash-category classifier, then compare it against a simple rules-based baseline.
+
+## Quick revision
+- Translate user needs into testable requirements.
+- AI is not automatically the right solution.
+- Consider security, privacy, errors, cost and latency.
+- Combine learned models with deterministic checks where appropriate.
+
+## Interview question
+**How would you decide whether to use an LLM in a mobile feature?** Evaluate task fit, quality targets, latency, cost, data sensitivity, offline requirements, failure handling and whether a simpler implementation works.
+
+## Exercise: select an approach
+
+Consider an educational Android app with three proposed features:
+
+1. Show a notification when a learner has not opened an app for seven days.
+2. Summarize a selected lesson in simpler language.
+3. Identify the likely category of a photographed object.
+
+For each, name the simplest reasonable solution, one quality measure, and one important risk.
+
+<details>
+<summary>Show suggested answers</summary>
+
+<LessonTable headers={["","Feature","Starting approach","Quality measure","Risk",""]} rows={[["","Seven-day reminder","Time-based scheduling and an explicit rule (no AI necessary)","Timely, relevant notifications","Annoying or excessive alerts",""],["","Simplified lesson summary","Curated summary; optionally grounded generative AI","Comprehension questions answered correctly","Incorrect or fabricated explanations",""],["","Photo categorization","Image-classification model","Accuracy on representative images","Wrong labels or sensitive image handling",""]]} align={["left","left","left","left","left","left"]} />
+
+The solution is not necessarily the most advanced technology. It is the one that best satisfies measurable requirements.
+
+</details>
+
+## Further reading
+
+- [Google AI Edge](https://ai.google.dev/edge)
+- [Google ML Kit](https://developers.google.com/ml-kit)

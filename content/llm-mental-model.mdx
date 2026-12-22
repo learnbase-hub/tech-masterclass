@@ -1,0 +1,117 @@
+import BeginnerGuide from '../components/BeginnerGuide';
+import FoundationsLab from '../components/FoundationsLab';
+import ConceptFlow from '../components/ConceptFlow';
+
+# How Large Language Models Work: A Beginner's Mental Model
+
+**Level:** Beginner · **Prerequisites:** AI vs ML vs DL vs GenAI · **Suggested time:** 30–40 minutes
+
+
+<BeginnerGuide question="How does a chatbot write an answer?" story="A chat model uses what you typed as context and predicts a likely next piece of text. It repeats this process to form sentences. Fluent output does not guarantee factual correctness." steps={["Break text into tokens","Read available context","Predict a next token","Repeat and verify the answer"]} takeaway="LLMs commonly generate text token by token; their claims still need checking." />
+
+## Learning outcomes
+
+- Describe tokens, context, prediction and text generation.
+- Explain why LLM responses can be fluent without being factually correct.
+- Distinguish training, prompting and retrieval of external information.
+- Understand why a language model is not a search engine or an authorization service.
+
+## 1. Everyday analogy: autocomplete, but much more powerful
+
+When you type a message on your phone, autocomplete suggests what may come next. A large language model uses a related idea: it processes context and predicts likely **next tokens**, repeatedly producing more tokens until a response is complete.
+
+The analogy is limited. Modern LLMs use much richer learned representations and can solve many tasks beyond keyboard autocomplete, but **next-token prediction** is central to common autoregressive language models.
+
+## 2. What is a token?
+
+Models usually process text as tokens, which can represent words, subwords, punctuation or other fragments depending on the tokenizer. They are **not necessarily whole words**.
+
+Try this simple interactive analogy:
+
+<FoundationsLab kind="token-demo" />
+
+The example deliberately splits at spaces. A production tokenizer typically behaves differently; a single word may become several tokens.
+
+## 3. An illustrative generation loop
+
+<ConceptFlow title="A simplified autoregressive LLM loop" items={["Convert text to tokens", "Read context and predict", "Select a next token", "Append and repeat"]} />
+
+An LLM does not generally look up a stored answer sentence and return it verbatim. It computes a distribution over candidate next tokens given the current context, then a decoding method chooses what to emit.
+
+- **Greedy decoding:** Select the highest-scoring next token at each step.
+- **Sampling:** Randomly select from a probability distribution, subject to decoding settings.
+- **Temperature:** Adjusts how concentrated the sampling distribution is; it does not make answers reliably truthful.
+
+Some language models are trained for tasks other than generation, but this loop is a useful first mental model for chat-style autoregressive LLMs.
+
+## 4. Training, inference and retrieval are different things
+
+**Pretraining:** A model learns parameters from large datasets using an objective such as predicting text tokens. Training does not guarantee that every statement in the data is true.
+
+**Inference:** A user submits a prompt; the already trained model produces output. Ordinary chatting does not usually retrain its weights.
+
+**Retrieval-augmented generation (RAG):** An application searches approved sources and supplies relevant passages to the model as additional context. Retrieval can improve grounding, but retrieved text may be incorrect, outdated or malicious.
+
+## 5. Worked example: a lesson assistant
+
+Suppose a student asks: "What is the difference between training and inference?"
+
+- **Without retrieval:** The model answers based on its parameters and the prompt.
+- **With retrieval:** The application fetches the authored lesson section and supplies it as context.
+- **With verification:** The interface links to that section, and learners can check the explanation against the source.
+
+<ConceptFlow title="A grounded learning assistant" items={["Ask a question", "Retrieve course material", "Generate an explanation", "Show sources and verify"]} />
+
+The retrieval step does not grant the model new permission to change course progress, update databases or access private information.
+
+## 6. Simple demonstration without an AI API
+
+This code is **not an LLM**. It illustrates why a context-to-output mapping needs careful design:
+
+```python
+facts = {
+    "training": "Training updates model parameters.",
+    "inference": "Inference uses learned parameters.",
+}
+question = "What happens during training?"
+result = facts.get("training") if "training" in question.lower() else "Unknown"
+print(result)  # Training updates model parameters.
+```
+
+It relies on hard-coded matching and cannot generalize like a trained LLM. Comparing baselines against AI methods is part of good engineering.
+
+## 7. Common misunderstandings
+
+- **"LLMs understand facts with guaranteed accuracy."** No. They may produce unsupported text.
+- **"A long prompt is the same as training."** No. Prompts affect a model's context, not necessarily its weights.
+- **"LLMs automatically browse the internet."** No. External browsing requires tools or supplied data.
+- **"Token count equals word count."** No. Tokenization depends on the specific model.
+- **"An LLM can verify a passkey."** No. Authorization and cryptographic verification require dedicated systems.
+
+## 8. Practice
+
+Explain in four short sentences what happens when a student asks an AI tutor to summarize a lesson. Include the words **tokens**, **context**, **prediction**, and **verification**.
+
+<details>
+<summary>Show sample answer</summary>
+
+The tutor converts the student's question and available lesson text into tokens. The tokens become the model's context. The model generates an answer through repeated next-token predictions. The learner or application should verify the explanation against the original authored lesson.
+
+</details>
+
+## Quick revision
+
+- LLMs process tokens, not necessarily whole words.
+- Common chat models generate text one token at a time.
+- Context and prompting are different from training.
+- Retrieval supplies external material without automatically changing model parameters.
+- Generated explanations need verification, especially for technical or high-stakes tasks.
+
+## Interview question
+
+**What is the difference between prompting an LLM and fine-tuning it?** Prompting supplies context and instructions at inference time; fine-tuning updates some model parameters through additional training.
+
+## Further reading
+
+- [Hugging Face LLM Course](https://huggingface.co/learn/llm-course/chapter1/1)
+- [Google's introductory LLM overview](https://developers.google.com/machine-learning/resources/intro-llms)

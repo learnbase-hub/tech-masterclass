@@ -1,0 +1,147 @@
+import LessonTable from '../components/LessonTable';
+import BeginnerGuide from '../components/BeginnerGuide';
+import VisualExplainer from '../components/VisualExplainer';
+import FoundationsLab from '../components/FoundationsLab';
+
+# Training and Inference
+
+**Estimated learning time:** 25–30 minutes, including worked calculations
+
+
+<BeginnerGuide question="What is the difference between training and inference?" story="Training is like repeatedly adjusting a recipe while practicing. Inference is using that chosen recipe for a new meal. The analogy is limited: machine-learning models adjust numerical parameters, not ingredients." steps={["Collect examples","Adjust the model","Evaluate on unseen examples","Use it on a new input"]} takeaway="Training changes model parameters; ordinary inference uses them." />
+
+## Learning objectives
+- Distinguish model training, validation, testing and inference.
+- Explain the purpose of features, labels, parameters and a loss function.
+- Recognize data leakage and limitations of model predictions.
+
+## 1. What is a model?
+
+A machine-learning model is a function whose behavior is determined in part by learned parameters. It accepts inputs, such as numeric features or token sequences, and produces an output, such as a probability, category or generated text.
+
+For a simple regression model:
+
+`prediction = weight × input + bias`
+
+**Weight** and **bias** are parameters learned during training. The architecture and training procedure determine which parameters can be learned.
+
+## Worked example: predict delivery time
+
+We can understand model parameters without a machine-learning library.
+
+Assume a deliberately simple example where distance is our only input. We choose the model:
+
+`estimated_minutes = weight × kilometers + bias`
+
+Suppose our initial parameters are `weight = 5` and `bias = 10`.
+
+<LessonTable headers={["","Distance","Actual minutes","Predicted minutes","Prediction error",""]} rows={[["","2 km","18","20","+2",""],["","4 km","29","30","+1",""],["","6 km","38","40","+2",""]]} align={["left","left","right","right","right","left"]} />
+
+The **mean absolute error (MAE)** is `(2 + 1 + 2) / 3 = 1.67 minutes` (rounded). The positive sign in this table means our estimates are too high.
+
+```python
+distance_km = [2, 4, 6]
+actual_minutes = [18, 29, 38]
+weight, bias = 5, 10
+
+predicted = [weight * km + bias for km in distance_km]
+mae = sum(abs(a - p) for a, p in zip(actual_minutes, predicted)) / len(actual_minutes)
+print(predicted)            # [20, 30, 40]
+print(round(mae, 2))        # 1.67
+```
+
+This code performs **prediction using manually chosen parameters**, not training. Computing MAE is a simple evaluation step. During actual training, an optimization algorithm would update the weight and bias using the training examples; the model should then be evaluated on separate data.
+
+Real delivery models require more factors, such as traffic, weather and preparation time.
+
+<FoundationsLab kind="linear-model" />
+
+For a full explanation of how the weight, bias and loss relate, read **How AI Models Make Predictions** in the curriculum.
+
+## 2. Training step by step
+
+Suppose we are studying synthetic login events:
+
+1. **Define the goal.** Predict whether a simulated login should be reviewed.
+2. **Collect or create appropriate data.** Use representative, permissioned data; start with synthetic events in exercises.
+3. **Prepare features and labels.** Example features: hour of day, recent failed attempts and device familiarity. A label could be “review required.”
+4. **Split data.** Keep training, validation and test examples separated. For time-dependent events, prefer time-aware splits to reduce leakage.
+5. **Train the model.** The learning algorithm adjusts parameters to reduce a loss on training data.
+6. **Tune and validate.** Use validation data to choose settings and detect overfitting.
+7. **Evaluate once on held-out test data.** Measure performance on examples not used to train or tune.
+
+<VisualExplainer kind="model-lifecycle" />
+
+## 3. Inference
+
+**Inference** means using a trained model to produce an output for a new input. Parameters are generally fixed during ordinary inference. On-device inference can reduce network dependence, but memory, latency, hardware support and privacy constraints must be evaluated.
+
+A simplified flow:
+
+`New event → Feature processing → Trained model → Risk score → Policy decision`
+
+The risk score is evidence for a policy, not an independent proof that an event is malicious.
+
+## 4. Metrics matter
+
+A classification model should not be judged only by accuracy. For a rare suspicious event, a model could score highly on accuracy by predicting “normal” almost every time.
+
+Other relevant metrics include:
+
+- **Precision:** Among cases flagged positive, how many were actually positive?
+- **Recall:** Among actual positive cases, how many were detected?
+- **False positive rate:** Among actual negatives, how many were incorrectly flagged?
+
+The right tradeoff depends on the product and consequences of errors.
+
+## Worked example: why accuracy can mislead
+
+Suppose 1,000 fictional sign-ins contain 990 normal events and 10 genuinely suspicious events. A model predicting "normal" for **every single event** has:
+
+- Accuracy: `990 / 1000 = 99%`.
+- Recall for suspicious events: `0 / 10 = 0%`.
+
+The impressive accuracy hides the fact that the model detects no suspicious events. In this case, precision for the suspicious class is **undefined** because no events are predicted positive; some software libraries report it as zero by convention.
+
+**Lesson:** For rare-event classification, inspect class-specific precision, recall and false positives; do not rely on accuracy alone. Security decisions still need independent authorization checks.
+
+## 5. Data leakage and overfitting
+
+**Data leakage** occurs when information unavailable at real prediction time influences training or evaluation. An example is using a post-investigation field as an input feature to predict whether an investigation is needed.
+
+**Overfitting** occurs when a model learns training-specific patterns but fails to generalize to new situations.
+
+## 6. Practical exercise
+
+Using 100 fictional authentication events, create a table with features, labels and a timestamp. Describe how you would create training and test sets without leaking future information. You do not need to train a model yet.
+
+## Quick revision
+- Training learns parameters; inference applies them.
+- Validation is for development decisions; held-out testing estimates generalization.
+- Beware leakage, overfitting and misleading accuracy.
+- Model predictions should feed into well-defined product decisions.
+
+## Interview question
+**What is the difference between a parameter and a hyperparameter?** A parameter is usually learned from data (for example, a model weight). A hyperparameter controls the training procedure or model configuration (for example, a learning rate).
+
+## Exercise: calculate predictions
+
+**Given:** A model uses `predicted_minutes = 4 × distance_km + 8`. The actual delivery times at 3 km and 5 km are 21 and 31 minutes.
+
+1. Calculate both predictions.
+2. Calculate the absolute errors and the mean absolute error.
+3. Decide whether these calculations count as training.
+
+<details>
+<summary>Show the calculation</summary>
+
+1. At 3 km: `4 × 3 + 8 = 20` minutes. At 5 km: `4 × 5 + 8 = 28` minutes.
+2. Absolute errors: `|21 − 20| = 1` and `|31 − 28| = 3`. Mean absolute error: `(1 + 3) / 2 = 2` minutes.
+3. No parameters were changed, so this is **prediction plus evaluation**, not training.
+
+</details>
+
+## Further reading
+
+- [Google ML Crash Course: datasets and generalization](https://developers.google.com/machine-learning/crash-course)
+- [Scikit-learn model evaluation](https://scikit-learn.org/stable/modules/model_evaluation.html)

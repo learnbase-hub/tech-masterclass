@@ -1,0 +1,112 @@
+import LessonTable from '../components/LessonTable';
+import BeginnerGuide from '../components/BeginnerGuide';
+import ConceptFlow from '../components/ConceptFlow';
+import VisualExplainer from '../components/VisualExplainer';
+
+# How Machines Learn: Supervised, Unsupervised and Reinforcement Learning
+
+**Level:** Beginner · **Prerequisites:** Data, Features and Labels · **Estimated learning time:** 25–30 minutes
+
+
+<BeginnerGuide question="Do all computers learn in the same way?" story="Sometimes a teacher supplies answers. Sometimes we group things by similarities. Sometimes a game gives points for good moves. Different machine-learning methods learn from different feedback." steps={["Known answers: supervised","Groups without answers: unsupervised","Targets from raw data: self-supervised","Rewards for actions: reinforcement"]} takeaway="The available feedback helps determine the learning approach." />
+
+## Learning objectives
+- Explain supervised, unsupervised, self-supervised and reinforcement learning.
+- Match common product tasks to a learning approach.
+- Understand the distinction between training signals and inference outputs.
+- Identify limitations of example-driven learning.
+
+## 1. Everyday analogy
+
+Consider three ways of learning:
+
+- **With an answer key:** A teacher shows photographs marked "cat" or "dog".
+- **By exploring patterns:** A learner organizes unlabeled photographs by similarity.
+- **Through feedback:** A game player receives rewards or penalties for actions.
+
+These are analogies for supervised, unsupervised and reinforcement learning. Real algorithms optimize mathematical objectives; they do not necessarily "understand" the content.
+
+## 2. Compare the learning approaches
+
+<LessonTable headers={["","Approach","Feedback during learning","Typical task",""]} rows={[["","Supervised","Example inputs plus target labels","Spam detection; price prediction",""],["","Unsupervised","No supplied target label for each example","Cluster similar items",""],["","Self-supervised","Targets derived from the data itself","Predict masked or next tokens",""],["","Reinforcement","Rewards from actions and an environment","Learn a game-playing policy",""]]} align={["left","left","left","left","left"]} />
+
+**Important:** A language model typically uses self-supervised pretraining, and some are further trained with other methods. Not every LLM is trained solely through reinforcement learning.
+
+<ConceptFlow title="Select by training signal" items={["What feedback exists?", "Labels / patterns / rewards", "Train with the right objective", "Evaluate on a real task"]} />
+
+## 3. Supervised learning: a worked example
+
+A support team has **synthetic** tickets labeled `Network`, `Account` and `Billing`. A classifier learns from ticket descriptions and their labels.
+
+<ConceptFlow title="Supervised example" items={["Ticket text + known category", "Fit a classifier", "New ticket arrives", "Predict a category"]} />
+
+A different supervised model might output a **number** (such as minutes until delivery); that is a regression task rather than classification.
+
+## 4. Unsupervised learning: a worked example
+
+A store has purchase patterns but no customer-segment labels. Clustering can group shoppers with similar behavior. The clusters are **statistical groupings, not automatically meaningful real-world identities**. A person still needs to evaluate whether the groups are useful and fair.
+
+<ConceptFlow title="Clustering example" items={["Unlabeled purchase patterns", "Represent each customer", "Group by similarity", "Inspect usefulness"]} />
+
+## 5. Reinforcement learning in simple terms
+
+An agent observes a **state**, chooses an **action**, and receives a **reward**. Its goal is to maximize expected cumulative reward over time.
+
+<ConceptFlow title="Reward-based learning" items={["Observe state", "Choose action", "Receive reward", "Update behavior"]} />
+
+An everyday example is learning to control a simulated robot. This is not the same as an AI chatbot simply calling an external tool.
+
+## 6. Tiny Python illustration
+
+This code is only a simple **rule-based categorizer** to illustrate why real supervised learning must be distinguished from a hand-written baseline:
+
+```python
+def baseline(ticket: str) -> str:
+    text = ticket.lower()
+    if "invoice" in text:
+        return "Billing"
+    if "password" in text:
+        return "Account"
+    return "Other"
+
+print(baseline("I lost my password"))  # Account
+```
+
+A supervised classifier would learn its prediction behavior from labeled examples. A baseline is valuable because it gives a more complex model something measurable to beat.
+
+## 7. Android engineering connection
+
+You might use supervised learning for an opt-in app feature that sorts **fictional** crash descriptions into categories. You might use unsupervised clustering to group *non-sensitive test traces* by similarity. For security-related features, never treat a learned label as proof of authorization or a substitute for cryptographic checks.
+
+<VisualExplainer kind="ai-selection" caption="The right approach depends on the problem, available training signal, privacy, cost and evaluation criteria." />
+
+## 8. Practice
+
+For each task, select an approach: (A) predict a labeled photo category; (B) group unlabeled songs; (C) train a simulated game character with points; (D) learn text representations from predicting masked words.
+
+<details>
+<summary>Reveal suggested answers</summary>
+
+- **A — Supervised:** known category labels.
+- **B — Unsupervised:** similarity groups without categories provided.
+- **C — Reinforcement:** action feedback through rewards.
+- **D — Self-supervised:** the text itself provides prediction targets.
+
+Some real systems mix these approaches.
+
+</details>
+
+## Quick revision
+- Supervised learning uses provided labels.
+- Unsupervised learning identifies structure without supplied targets.
+- Self-supervised learning generates targets from the data.
+- Reinforcement learning learns from environment rewards.
+- Always compare the result with a reasonable baseline.
+
+## Interview question
+
+**How is supervised classification different from clustering?** Classification learns a mapping to known labels; clustering groups similar examples without those labels.
+
+## Further reading
+- [Google Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course)
+- [Sutton and Barto, Reinforcement Learning: An Introduction](http://incompleteideas.net/book/the-book-2nd.html)

@@ -1,0 +1,112 @@
+import LessonTable from '../components/LessonTable';
+import BeginnerGuide from '../components/BeginnerGuide';
+import VisualExplainer from '../components/VisualExplainer';
+
+# AI, Machine Learning, Deep Learning and Generative AI
+
+**Estimated learning time:** 20–25 minutes, including practice
+
+
+<BeginnerGuide question="How are AI, ML, deep learning and GenAI connected?" story="Think of AI as a big library. Machine learning is a section about learning from examples. Deep learning is a section inside machine learning. Generative AI describes systems that create content and often overlaps with deep learning." steps={["AI is the broad field","ML learns patterns","Deep learning uses multilayer networks","Generative AI creates content"]} takeaway="These concepts describe related, overlapping ideas rather than four separate products." />
+
+## Learning objectives
+- Explain the relationship between AI, machine learning (ML), deep learning (DL) and generative AI.
+- Recognize which technique is appropriate for common product requirements.
+- Understand why a large language model is not the same thing as all of AI.
+
+## 1. The big picture
+
+**Artificial intelligence** is the broad field of designing systems that carry out tasks associated with intelligence, such as reasoning, planning or perception. Not every AI system learns from data: a knowledge-based expert system is one example, whereas an isolated fixed threshold is simply ordinary programming.
+
+**Machine learning** is a major approach within AI in which systems use data or feedback to learn useful patterns or behaviors instead of having all decisions hard-coded.
+
+**Deep learning** is a family of machine-learning methods using multilayer neural networks. It is especially influential in speech, vision and language applications.
+
+**Generative AI** is technology designed to generate content, such as text, images, audio or code. Modern generative AI often uses deep learning, but the categories are not a strict mathematical nesting: generative models existed before modern deep neural networks.
+
+**Large language models (LLMs)** are generative models trained on substantial amounts of text and related data. They predict and generate sequences of tokens. LLMs are one important kind of generative AI; they are not synonymous with all AI.
+
+<VisualExplainer kind="ai-map" />
+
+## 2. Compare the approaches
+
+<LessonTable headers={["","Approach","Typical input","Typical output","Example",""]} rows={[["","Knowledge-based AI","Facts and inference rules","A reasoned conclusion","An expert system diagnoses a configured fault",""],["","Supervised ML","Labeled historical examples","Class or number","Predict whether a message is spam",""],["","Deep learning","Images, audio, text or numeric signals","Learned prediction or representation","Recognize objects in a photograph",""],["","Generative AI","Prompt and context","New content","Draft a support explanation",""]]} align={["left","left","left","left","left","left"]} />
+
+Real systems commonly combine multiple approaches. For example, an AI assistant may use a deep-learning model for language understanding and rule-based validation for security checks.
+
+## Worked example: one product, four different AI concepts
+
+Suppose a shopping app wants to improve search and customer support.
+
+<LessonTable headers={["","Requirement","Appropriate approach","Why",""]} rows={[["","Apply a fixed \"free delivery above ₹500\" policy","Ordinary programming","A clear threshold is not AI by itself",""],["","Predict which products a shopper might like","Machine learning","Finds patterns in browsing and purchase data",""],["","Understand an uploaded product photograph","Deep learning / computer vision","Learns useful image features",""],["","Draft a friendly product description","Generative AI","Produces new text from instructions",""]]} align={["left","left","left","left","left"]} />
+
+**Important distinction:** Deep learning is one technique within ML, and many modern generative models use deep learning. An LLM-generated product description is not proof that its claims are true; the app must verify product attributes.
+
+**Quick challenge:** A developer needs to detect a revoked passkey. Should they ask a language model? No. Revocation and authorization are authoritative security checks and should remain deterministic.
+
+## 3. Applied example: mobile authentication
+
+Imagine an Android sign-in flow:
+
+1. **Ordinary deterministic security check (not AI):** Do not allow a revoked credential to authenticate.
+2. **ML risk scoring:** Analyze patterns in synthetic test events to estimate whether an attempt is unusual.
+3. **LLM explanation:** Summarize a non-sensitive security alert in plain language.
+
+These are different responsibilities. The ML score should never silently replace cryptographic verification or authoritative authorization checks.
+
+<VisualExplainer kind="rules-vs-learning" />
+
+## 4. Common misunderstandings
+
+- **“Every AI application uses an LLM.”** False. Search ranking, anomaly detection and routing can use other methods.
+- **“Deep learning always outperforms classic ML.”** False. Dataset size, interpretability, latency and hardware affect the choice.
+- **“A generated answer is verified truth.”** False. Generative models can produce plausible but incorrect outputs.
+
+## 5. Practice
+
+Classify the main approach in these scenarios:
+
+- A calculator executes fixed arithmetic operations (note that not every program is AI).
+- A model predicts delivery delays from historical shipments.
+- A model creates a diagram from a written description.
+
+Ask yourself whether the system is applying explicit rules, learning a prediction, or generating content.
+
+## Example walkthrough: identify the technique
+
+**Scenario:** A weather application predicts tomorrow's temperature from past observations, then uses a chatbot to explain the forecast in simple language.
+
+1. Historical weather records are training data for a **predictive ML model**.
+2. The forecast number is produced during **inference**.
+3. A language model can turn that number into an accessible **generated explanation**.
+4. The explanation should use the actual forecast result rather than inventing measurements.
+
+**Check yourself:** Is the chatbot creating the temperature prediction or explaining an existing prediction? In this design, it only explains it.
+
+## Quick revision
+- AI is the umbrella discipline; ML learns from data or feedback.
+- Deep learning uses neural networks with multiple layers.
+- Generative AI produces content, and LLMs specialize in language-oriented generation.
+- Choose technologies based on measurable requirements, not popularity.
+
+## Interview question
+**Can generative AI work without LLMs?** Yes. Generative AI includes image, audio and other generation techniques; not all use large language models.
+
+## Exercise with worked solution
+
+**Classify these features:** (A) A fixed maximum login-attempt limit; (B) a model that labels suspicious synthetic sign-in events using historical examples; (C) a chatbot that summarizes a verified release note; (D) an image model that recognizes a dog.
+
+<details>
+<summary>Show suggested answers and reasoning</summary>
+
+- **A — Ordinary programming.** A predefined threshold is not an AI system in itself.
+- **B — Machine learning.** The predictive behavior is learned from examples.
+- **C — Generative AI / LLM.** It generates a text summary, which still needs source checking.
+- **D — Deep learning / computer vision** in a typical modern implementation. It uses learned visual representations; other vision techniques are also possible.
+
+</details>
+
+## Further reading
+
+- [Google Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course)
+- [Hugging Face course on NLP and transformers](https://huggingface.co/learn/llm-course/chapter1/1)

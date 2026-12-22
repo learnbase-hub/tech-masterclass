@@ -1,0 +1,123 @@
+import LessonTable from '../components/LessonTable';
+import BeginnerGuide from '../components/BeginnerGuide';
+import ConceptFlow from '../components/ConceptFlow';
+import VisualExplainer from '../components/VisualExplainer';
+
+# The AI Project Lifecycle: From Idea to Evaluation
+
+**Level:** Beginner · **Prerequisites:** Training and Inference · **Estimated learning time:** 25–30 minutes
+
+
+<BeginnerGuide question="How do you turn an AI idea into a real project?" story="If learners struggle to find a tutorial, first try a basic keyword search. Measure whether it finds the right lesson. Test an AI approach only if it can improve that measurable result." steps={["Define the problem","Build a baseline","Evaluate the AI idea","Deploy and monitor carefully"]} takeaway="Begin with a measurable user problem and a simple comparison solution." />
+
+## Learning objectives
+- Define measurable success for an AI feature.
+- Build and compare a deterministic baseline.
+- Outline data, training, evaluation, deployment and monitoring stages.
+- Design an appropriate first project using fictional data.
+
+## 1. Everyday analogy: designing before building
+
+Before constructing a house, an architect defines the use, constraints and measurements. Choosing materials before understanding the plan creates avoidable problems.
+
+Likewise, a useful AI project begins with the **user problem and success criteria**, not a model name. The analogy is limited: AI behavior is statistical and needs monitoring after launch.
+
+## 2. The complete workflow
+
+<ConceptFlow title="AI engineering workflow" items={["Define measurable problem", "Create baseline and dataset", "Train / validate / evaluate", "Deploy carefully and monitor"]} />
+
+A typical sequence:
+
+1. Write a narrowly defined problem statement.
+2. Decide what outcome you want to improve and what errors are costly.
+3. Use permissioned, representative data; start with synthetic data for exercises.
+4. Create a non-AI baseline where possible.
+5. Train and validate candidate models without using your held-out test data to tune.
+6. Test quality, latency, cost, safety and robustness.
+7. Deploy gradually, collect approved monitoring signals, and revisit drift and failures.
+
+<VisualExplainer kind="model-lifecycle" caption="Data preparation, splitting, training and evaluation precede ordinary inference on new events." />
+
+## 3. Worked example: categorize synthetic Android issues
+
+**Goal:** Help an engineering team group fictional crash reports.
+
+**Example inputs:**
+
+- `SocketTimeoutException at login`
+- `IllegalStateException in UI state`
+- `SecurityException while opening camera`
+
+**Baseline code:**
+
+```python
+def classify(message: str) -> str:
+    if "SocketTimeoutException" in message:
+        return "Network"
+    if "SecurityException" in message:
+        return "Permission / Security"
+    if "IllegalStateException" in message:
+        return "App state"
+    return "Other"
+
+examples = [
+    "SocketTimeoutException at login",
+    "IllegalStateException in UI state",
+    "SecurityException while opening camera",
+]
+print([classify(text) for text in examples])
+```
+
+Expected output:
+
+```text
+['Network', 'App state', 'Permission / Security']
+```
+
+This is **ordinary programming**, not ML. It establishes a testable baseline.
+
+## 4. What success looks like
+
+Choose measurable goals before implementing a model:
+
+<LessonTable headers={["","Dimension","Example metric",""]} rows={[["","Classification quality","Macro-F1 on held-out, manually reviewed examples",""],["","Time savings","Median triage time versus baseline",""],["","Reliability","Percentage of issues handled as \"Other\"",""],["","Runtime","P95 prediction latency",""],["","Privacy","No secrets or identifiers in processed examples",""]]} align={["left","left","left","left"]} />
+
+**Illustrative target, not a measured result:** Improve macro-F1 over the rule baseline without exceeding a predefined latency or privacy limit.
+
+A complex model is worth adopting only if the benefits justify the additional maintenance, cost and risks.
+
+## 5. Deployment decisions
+
+For Android, assess on-device versus cloud inference. On-device inference may offer offline functionality and data minimization, but model size and device performance matter. Cloud inference can simplify model updates and support larger models, but adds network dependence and server-side data handling.
+
+**Never** upload raw production logs for an exercise. Use fictional examples and secure approvals for real deployments.
+
+## 6. Exercise: write a mini project brief
+
+Write five short sentences covering: user problem, baseline, inputs, success metric, and one failure risk. Use an educational app feature of your choice.
+
+<details>
+<summary>Reveal a sample project brief</summary>
+
+1. **Problem:** Students struggle to identify which chapter covers a question.
+2. **Baseline:** Keyword search over authored chapter headings.
+3. **Inputs:** Synthetic study questions and approved lesson text.
+4. **Success metric:** Percentage of questions routed to the correct chapter on held-out examples.
+5. **Risk:** Incorrect chapter suggestions could mislead a learner; allow correction and link to the source lesson.
+
+</details>
+
+## Quick revision
+- Start with the user problem and a clear baseline.
+- Decide metrics before choosing a model.
+- Hold back test data from development decisions.
+- Consider privacy, latency, cost and maintainability.
+- Monitor real-world outcomes after deployment.
+
+## Interview question
+
+**When should you reject an AI-based feature?** When an ordinary implementation meets requirements more reliably, or when the AI approach introduces unacceptable privacy, performance, security or quality risks.
+
+## Further reading
+- [Google's Rules of Machine Learning](https://developers.google.com/machine-learning/guides/rules-of-ml)
+- [Google Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course)

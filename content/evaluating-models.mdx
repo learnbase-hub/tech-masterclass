@@ -1,0 +1,122 @@
+import LessonTable from '../components/LessonTable';
+import BeginnerGuide from '../components/BeginnerGuide';
+import FoundationsLab from '../components/FoundationsLab';
+import ConceptFlow from '../components/ConceptFlow';
+
+# How to Know Whether an AI Model Is Good
+
+**Level:** Beginner · **Prerequisites:** Training and Inference · **Suggested time:** 35–45 minutes
+
+
+<BeginnerGuide question="Can a model be 99% accurate and still be bad?" story="Of 1,000 fictional sign-ins, 10 need review. A model says 'normal' for everything. It is correct 990 times but misses every important case." steps={["Count all predictions","Find false alarms","Find missed cases","Choose metrics that reflect the problem"]} takeaway="Accuracy alone can hide critical mistakes; precision and recall matter." />
+
+## Learning outcomes
+
+- Build and interpret a confusion matrix.
+- Calculate accuracy, precision and recall from small counts.
+- Explain why class imbalance can make accuracy misleading.
+- Describe how training, validation and test data should be used.
+
+## 1. Everyday analogy: a security alarm
+
+A home alarm sometimes rings when there is no intruder (**false positive**) and sometimes misses a real intruder (**false negative**). A useful alarm should be judged by more than how often it is quiet.
+
+A classifier has similar tradeoffs. It can flag an event correctly, raise a false alarm, miss a positive case, or correctly leave a normal case alone.
+
+## 2. Four possible outcomes
+
+<LessonTable headers={["","Actual situation","Model prediction","Name",""]} rows={[["","Review needed","Review needed","True positive (TP)",""],["","No review needed","Review needed","False positive (FP)",""],["","Review needed","No review needed","False negative (FN)",""],["","No review needed","No review needed","True negative (TN)",""]]} align={["left","left","left","left","left"]} />
+
+**Positive** here means "review needed"—it does **not** mean "good". These are illustrative labels for synthetic events.
+
+## 3. Important metrics
+
+**Accuracy** asks, "How many predictions were correct overall?"
+
+`Accuracy = (TP + TN) / (TP + FP + FN + TN)`
+
+**Precision** asks, "Of all cases flagged for review, how many really needed review?"
+
+`Precision = TP / (TP + FP)`
+
+**Recall** asks, "Of all cases that truly needed review, how many did we detect?"
+
+`Recall = TP / (TP + FN)`
+
+When a denominator is zero, that metric is mathematically undefined; software packages may choose a convention when reporting it.
+
+## 4. Interactive lab: change the confusion matrix
+
+Explore how mistakes change metrics. Try reducing the number of predicted positives to zero.
+
+<FoundationsLab kind="classification-metrics" />
+
+### Why this matters
+
+A classifier can be **99% accurate yet miss every rare event**. That can be a serious failure when the rare class matters.
+
+The preferred tradeoff depends on the application. A spam filter might value fewer false positives so it doesn't hide important emails. Other systems may place greater weight on detecting rare events.
+
+## 5. Worked example
+
+A fictional classifier yields: `TP=12`, `FP=3`, `FN=8`, `TN=77`. There are 100 examples.
+
+- Accuracy = `(12+77)/100 = 89%`.
+- Precision = `12/(12+3) = 80%`.
+- Recall = `12/(12+8) = 60%`.
+
+```python
+tp, fp, fn, tn = 12, 3, 8, 77
+accuracy = (tp + tn) / (tp + fp + fn + tn)
+precision = tp / (tp + fp)
+recall = tp / (tp + fn)
+print(f"{accuracy:.0%}", f"{precision:.0%}", f"{recall:.0%}")
+# 89% 80% 60%
+```
+
+Notice that accuracy looks reasonably high, but the model missed 40% of the examples requiring review.
+
+## 6. Don't confuse data splits
+
+<ConceptFlow title="Fair model evaluation" items={["Train: fit parameters", "Validation: tune choices", "Test: held-out estimate", "Monitor: real-world drift"]} />
+
+- **Training set:** Fits model parameters.
+- **Validation set:** Helps select model settings, features and thresholds.
+- **Test set:** Estimates performance on held-out examples, not repeatedly used for tuning.
+- **Real-world monitoring:** Checks for changes after deployment.
+
+For time-ordered data, a chronological split often better simulates future use than random shuffling. Duplicate examples across splits can inflate apparent quality.
+
+## 7. Beyond the three beginner metrics
+
+Regression models use different measures, such as MAE. Classification can also benefit from F1, specificity, false positive rates, calibration, subgroup analysis and cost-sensitive evaluation. We will study these more deeply in Model Engineering.
+
+**Important:** A model's output score isn't automatically a well-calibrated probability. A model reporting 0.90 does not necessarily mean 90 out of 100 similarly scored events will be positive.
+
+## 8. Exercise
+
+A system has TP=9, FP=1, FN=6 and TN=84. Calculate precision and recall. Which is higher?
+
+<details>
+<summary>Reveal solution</summary>
+
+Precision = `9/(9+1)=90%`. Recall = `9/(9+6)=60%`. Precision is higher: the system is relatively accurate when it flags an event, but it misses some actual positives.
+
+</details>
+
+## Quick revision
+
+- Understand TP, FP, FN and TN before calculating metrics.
+- Precision measures correctness among predicted positives.
+- Recall measures coverage of actual positives.
+- Accuracy alone can be misleading for imbalanced classes.
+- Preserve a genuinely held-out evaluation set.
+
+## Interview question
+
+**Why is accuracy a poor metric for some security anomaly problems?** When positives are rare, a model that predicts "normal" for everything can obtain high accuracy while having zero recall for important events.
+
+## Further reading
+
+- [Scikit-learn classification metrics](https://scikit-learn.org/stable/modules/model_evaluation.html)
+- [Google Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course)

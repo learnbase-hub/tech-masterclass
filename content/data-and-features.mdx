@@ -1,0 +1,108 @@
+import LessonTable from '../components/LessonTable';
+import BeginnerGuide from '../components/BeginnerGuide';
+import VisualExplainer from '../components/VisualExplainer';
+import ConceptFlow from '../components/ConceptFlow';
+
+# Data, Features and Labels
+
+**Level:** Beginner · **Prerequisites:** Introduction to AI · **Estimated learning time:** 25–30 minutes
+
+
+<BeginnerGuide question="What does a model learn from?" story="To teach someone to spot ripe mangoes, show many mangoes, describe their color and softness, and say whether each is ripe. A model can learn from similar represented examples." steps={["Show one example","Identify useful clues","Provide an answer when available","Repeat with many examples"]} takeaway="One example is a sample; clues are features; supervised answers are labels." />
+
+## Learning objectives
+- Explain datasets, samples, features, labels and predictions.
+- Distinguish numerical, categorical, text and image inputs.
+- Recognize missing data, leakage, imbalance and privacy risks.
+- Design a small training dataset using synthetic examples.
+
+## 1. Everyday analogy: learning from examples
+
+Imagine teaching a friend to recognize ripe mangoes. You show several mangoes and tell them which are ripe. They may notice **color**, **softness** and **smell**. Each mango is an *example*; its observed properties are *features*; and "ripe" or "not ripe" is a *label*.
+
+The analogy has limits: a computer does not necessarily understand a mango as a person does. It learns patterns from the representation you supply.
+
+## 2. The vocabulary of data
+
+<LessonTable headers={["","Term","Meaning","Synthetic sign-in example",""]} rows={[["","Sample / row","One observation","One fictional login attempt",""],["","Feature","Input used for prediction","Failed attempts in last hour",""],["","Label / target","Outcome to learn in supervised ML","Review needed: yes/no",""],["","Dataset","Collection of observations","1,000 synthetic attempts",""],["","Prediction","Model output for a new sample","\"Review likely\" score",""],["","Parameter","Value learned during training","A model weight",""]]} align={["left","left","left","left","left"]} />
+
+**Structured data** lives in rows and columns; **unstructured data** includes free text, audio and images. Text and images must be converted into useful model inputs through a suitable representation.
+
+<VisualExplainer kind="model-lifecycle" caption="Where data fits: prepare a dataset, split it responsibly, then train and evaluate a model before using it on new inputs." />
+
+## 3. Worked example: a tiny dataset
+
+Here are five **fictional** sign-in examples:
+
+<LessonTable headers={["","Failed attempts","Familiar device","Review needed",""]} rows={[["","0","Yes","No",""],["","1","Yes","No",""],["","4","No","Yes",""],["","2","No","Yes",""],["","1","No","No",""]]} align={["left","right","left","left","left"]} />
+
+We might choose `failed_attempts` and `familiar_device` as features, and `review_needed` as a label. **These labels are invented for teaching**, not evidence of fraud or a recommended production policy.
+
+<ConceptFlow title="From records to predictions" items={["Synthetic records", "Select features and labels", "Train and evaluate", "Score a new example"]} />
+
+Try inspecting the table. Is an unfamiliar device *always* labeled for review? **No.** That is why a small table cannot establish a reliable decision rule.
+
+## 4. Code example: represent and inspect data
+
+```python
+# Fictional classroom data, not real authentication records.
+records = [
+    {"failures": 0, "familiar": True, "review": False},
+    {"failures": 1, "familiar": True, "review": False},
+    {"failures": 4, "familiar": False, "review": True},
+    {"failures": 2, "familiar": False, "review": True},
+    {"failures": 1, "familiar": False, "review": False},
+]
+print("Rows:", len(records))
+print("Review labels:", sum(item["review"] for item in records))
+```
+
+Expected output:
+
+```text
+Rows: 5
+Review labels: 2
+```
+
+This is **data inspection**, not model training. We will learn NumPy and Pandas in the Python module.
+
+## 5. Data quality matters
+
+- **Missing values:** What happens when device information is absent?
+- **Imbalanced labels:** If 99.9% of examples are normal, overall accuracy may be misleading.
+- **Leakage:** Do not use a field created *after* an investigation as a feature available *before* it.
+- **Representation:** A training set should reflect real operating conditions.
+- **Privacy:** Do not collect or share sensitive authentication events without a lawful, appropriate purpose and safeguards.
+
+An effective AI project often spends more effort on data quality than on selecting a sophisticated model.
+
+## 6. Android connection
+
+Suppose an Android application needs to suggest categories for its users' **opt-in, non-sensitive** notes. Example inputs might be note text; labels might be "work", "personal" or "shopping". Build a synthetic prototype first, use a simple baseline, and compare results on notes not used in training.
+
+## 7. Practice
+
+Create four fictional product reviews with columns `review_text` and `sentiment`. Decide which column is the feature and which is the label. Explain one possible source of label error.
+
+<details>
+<summary>Reveal a sample solution</summary>
+
+<LessonTable headers={["","review_text","sentiment",""]} rows={[["","\"Delivery was quick\"","Positive",""],["","\"Item arrived broken\"","Negative",""],["","\"Exactly as described\"","Positive",""],["","\"Shipping took too long\"","Negative",""]]} align={["left","left","left","left"]} />
+
+`review_text` is input; `sentiment` is the target label. Real sentiment can be ambiguous, sarcastic or mixed, so human labels may be inconsistent.
+
+</details>
+
+## Quick revision
+- Samples are examples; features are inputs; labels are targets.
+- Labels are not needed for every kind of learning.
+- Data quality, privacy, leakage and representative evaluation matter.
+- Preparing rows is not the same as training a model.
+
+## Interview question
+
+**Can a model be trained without labels?** Yes. Unsupervised and self-supervised methods can learn patterns or representations without human-provided target labels for each example.
+
+## Further reading
+- [Google Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course)
+- [Scikit-learn: common pitfalls and data leakage](https://scikit-learn.org/stable/common_pitfalls.html)

@@ -1,0 +1,129 @@
+import BeginnerGuide from '../components/BeginnerGuide';
+import FoundationsLab from '../components/FoundationsLab';
+import ConceptFlow from '../components/ConceptFlow';
+
+# How an AI Model Actually Makes Predictions
+
+**Level:** Beginner · **Prerequisites:** Data, Features and Labels · **Suggested time:** 35–45 minutes with practice
+
+
+<BeginnerGuide question="How does a model make a numerical prediction?" story="Imagine estimating delivery time as three minutes per kilometer plus eight minutes for preparation. A 4 km trip takes an estimated 20 minutes. The small formula is a model; its numbers are parameters." steps={["Measure distance: 4 km","Multiply by 3","Add 8","Predict 20 minutes"]} takeaway="A model combines inputs and parameters to produce an output." />
+
+## What you will be able to do
+
+- Explain what a model, feature, parameter, prediction and error mean in the same example.
+- Calculate a prediction using a simple linear model.
+- Describe how learning changes parameters, while inference keeps them fixed.
+- Recognize why training error cannot substitute for testing on new examples.
+
+## 1. Start with an everyday example
+
+Suppose you deliver food by bicycle. You estimate that a longer trip usually takes more time. One simple model might be:
+
+`predicted time = 3 × distance + 8`
+
+The **3** represents minutes added per kilometer, and **8** represents preparation time. This is a *simplified relationship*, not a law of delivery times.
+
+If the trip is 4 km, the prediction is `3 × 4 + 8 = 20 minutes`.
+
+This provides a useful mental model: **inputs go through a function with parameters to produce a prediction**.
+
+<ConceptFlow title="The prediction journey" items={["Measure input features", "Apply model parameters", "Calculate an output", "Compare with reality"]} />
+
+## 2. Understand the mathematical vocabulary
+
+For the simplest linear model:
+
+`predicted output (ŷ) = weight × input feature + bias`
+
+- `x` = input feature, such as distance in kilometers.
+- `w` = weight; controls how strongly distance affects the result.
+- `b` = bias/intercept; a baseline prediction when distance is zero.
+- `ŷ` = the predicted outcome.
+- `y` = the actual observed outcome.
+
+A **prediction error** compares `ŷ` with `y`. Different tasks require different error measures. For regression, mean absolute error and mean squared error are common examples.
+
+## 3. Interactive lab: change the model through training
+
+The following mini-lab begins with poor parameters. Press **Train one step** repeatedly. Each click computes gradients of mean squared error on four fictional examples and updates weight and bias.
+
+<FoundationsLab kind="linear-model" />
+
+### What happened?
+
+You saw three separate ideas:
+
+1. **Training:** The parameters changed in response to an error-based objective.
+2. **Inference:** Moving the distance slider changed the input and prediction, without changing the parameters.
+3. **Evaluation:** The displayed MAE measured performance on the *same* small training examples. A real assessment needs held-out test data.
+
+The lab uses a fixed learning rate and a very small synthetic dataset. Real models often learn many more parameters and require much more careful evaluation.
+
+## 4. Work through the calculation yourself
+
+Suppose `w=4`, `b=5`, and `x=6`.
+
+`ŷ = 4 × 6 + 5 = 29`
+
+If the actual delivery time is 32 minutes, the absolute error is `|32 − 29| = 3 minutes`.
+
+```python
+weight, bias = 4, 5
+distance_km = 6
+actual_minutes = 32
+prediction = weight * distance_km + bias
+absolute_error = abs(actual_minutes - prediction)
+print(prediction, absolute_error)  # 29 3
+```
+
+This program **uses** parameters; it doesn't learn them.
+
+## 5. How does training change the weights?
+
+An optimizer repeatedly asks, "How should the parameters change to reduce the loss?" For gradient descent, it computes or estimates derivatives and moves parameters in a direction that reduces the objective:
+
+`new_weight = old_weight − learning_rate × gradient`
+
+A very large learning rate may cause unstable updates. A very small one may make learning unnecessarily slow. We will derive gradients in the mathematics module.
+
+## 6. Android engineering connection
+
+An on-device inference engine loads a trained model and computes results for inputs. Typically, the Android application does not retrain the model on every UI interaction. Camera preprocessing, device performance, battery use and model update strategies all influence the design.
+
+For passkeys and mobile authentication, predictions may help prioritize alerts but cannot replace cryptographic verification or server authorization.
+
+## 7. Common misunderstandings
+
+- "The output of a model is always correct." **No.** Predictions depend on input quality, data and evaluation.
+- "A smaller training loss proves the model works for all users." **No.** The model may overfit.
+- "The prediction slider is training." **No.** It changes only the input.
+- "Every AI model is a straight line." **No.** This is a teaching model; many AI systems are nonlinear and much more complex.
+
+## 8. Try it yourself
+
+Using `prediction = 2 × distance + 7`, find predictions for 3 km and 8 km. If their actual times are 15 and 25 minutes, compute the MAE.
+
+<details>
+<summary>Show worked solution</summary>
+
+Predictions: `2×3+7 = 13` and `2×8+7 = 23`. Absolute errors: `|15−13|=2` and `|25−23|=2`. MAE = `(2+2)/2 = 2 minutes`.
+
+</details>
+
+## Quick revision
+
+- A model maps input features to outputs using parameters.
+- Training updates parameters; inference uses them.
+- An error function helps evaluate a prediction.
+- Training-data accuracy is not proof of generalization.
+- Start simple, then introduce complexity when the evidence supports it.
+
+## Interview question
+
+**What changes during training that typically does not change during standard inference?** Learnable parameters are updated during training; ordinary inference uses the learned parameters to produce new predictions.
+
+## Further reading
+
+- [Google Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course)
+- [Scikit-learn supervised learning](https://scikit-learn.org/stable/supervised_learning.html)
